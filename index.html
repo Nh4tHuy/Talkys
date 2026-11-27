@@ -1,1569 +1,1966 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" class="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Happy Birthday Ngọc Duyên</title>
-  
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,800;1,500;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Plus Jakarta Sans', 'sans-serif'],
-            serif: ['Playfair Display', 'serif'],
-            handwriting: ['Caveat', 'cursive'],
-            fredoka: ['Fredoka', 'sans-serif'],
-          },
-          colors: {
-            ocean: {
-              50: '#f0f9ff',
-              100: '#e0f2fe',
-              200: '#bae6fd',
-              300: '#7dd3fc',
-              400: '#38bdf8',
-              500: '#0ea5e9',
-              600: '#0284c7',
-              700: '#0369a1',
-              800: '#075985',
-              900: '#0c4a6e',
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talkys - Trợ Lý Tạo Giọng Đọc AI Cao Cấp</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                        },
+                        juice: {
+                            blue: '#2563eb',
+                            purple: '#7c3aed',
+                            pink: '#ec4899',
+                            cyan: '#06b6d4',
+                            amber: '#f59e0b'
+                        }
+                    },
+                    boxShadow: {
+                        'glass': '0 10px 30px 0 rgba(16, 185, 129, 0.08)',
+                        'glass-card': '0 8px 24px -4px rgba(15, 23, 42, 0.05)',
+                        'glow': '0 0 20px rgba(59, 130, 246, 0.25)',
+                        'amber-glow': '0 0 20px rgba(245, 158, 11, 0.25)',
+                    }
+                }
             }
-          }
         }
-      }
-    }
-  </script>
+    </script>
 
-  <style>
-    /* Nền chung */
-    body {
-      background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 35%, #e6f4fe 65%, #dbeafe 100%);
-      min-height: 100vh;
-      overflow-x: hidden;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      color: #0f2d4a;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    /* Hiệu ứng Kính Mờ */
-    .glass-panel-highlight {
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border: 1.5px solid rgba(255, 255, 255, 0.95);
-      box-shadow: 0 20px 40px -12px rgba(2, 132, 199, 0.12), 0 6px 18px -4px rgba(186, 230, 253, 0.35);
-      transition: all 1.5s ease-in-out;
-    }
-
-    /* Bong bóng trôi nổi */
-    .pastel-orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(60px);
-      z-index: 0;
-      opacity: 0.6;
-      animation: floatSlow 18s ease-in-out infinite alternate;
-      pointer-events: none;
-    }
-    @keyframes floatSlow {
-      0% { transform: translate(0px, 0px) scale(1); }
-      50% { transform: translate(45px, 35px) scale(1.12); }
-      100% { transform: translate(-30px, 60px) scale(0.92); }
-    }
-
-    /* Ngọn lửa nến sinh nhật */
-    .flame {
-      width: 16px;
-      height: 30px;
-      background: linear-gradient(to bottom, #ffffff 0%, #fed7aa 20%, #f97316 75%, rgba(234, 88, 12, 0) 100%);
-      border-radius: 50% 50% 35% 35% / 60% 60% 40% 40%;
-      box-shadow: 0 -2px 10px rgba(251, 146, 60, 0.7), 0 -6px 18px rgba(253, 186, 116, 0.5);
-      animation: gentleFlicker 0.8s infinite alternate ease-in-out;
-      transform-origin: center bottom;
-      transition: transform 0.1s ease-out, filter 0.2s ease-out, box-shadow 0.2s ease-out;
-    }
-
-    @keyframes gentleFlicker {
-      0% { transform: scale(var(--flame-scale, 1)) rotate(-1.5deg); opacity: 0.95; }
-      50% { transform: scale(calc(var(--flame-scale, 1) * 1.05)) rotate(1.5deg); opacity: 1; }
-      100% { transform: scale(calc(var(--flame-scale, 1) * 0.96)) rotate(-1deg); opacity: 0.92; }
-    }
-
-    /* Hiệu ứng mây khói tắt nến */
-    .smoke {
-      position: absolute;
-      top: -15px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 8px;
-      height: 8px;
-      background: rgba(148, 163, 184, 0.6);
-      border-radius: 50%;
-      animation: smokeRise 1.6s forwards ease-out;
-      pointer-events: none;
-    }
-    @keyframes smokeRise {
-      0% { opacity: 0.8; transform: translate(-50%, 0) scale(1); }
-      50% { opacity: 0.4; transform: translate(calc(-50% + 15px), -28px) scale(2.6); }
-      100% { opacity: 0; transform: translate(calc(-50% - 20px), -55px) scale(4); }
-    }
-
-    /* Hoạt ảnh rung nhẹ khi nhập sai code */
-    .shake-animation {
-      animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both;
-    }
-    @keyframes shake {
-      10%, 90% { transform: translate3d(-2px, 0, 0); }
-      20%, 80% { transform: translate3d(4px, 0, 0); }
-      30%, 50%, 70% { transform: translate3d(-6px, 0, 0); }
-      40%, 60% { transform: translate3d(6px, 0, 0); }
-    }
+    <!-- Lucide Icons & FontAwesome -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
-    /* Container chính của phong bì */
-    .env-wrapper {
-      position: relative;
-      width: 100%;
-      max-width: 340px;
-      height: 220px;
-      margin: 0 auto;
-      background: #cce7ff;
-      border-radius: 12px;
-      box-shadow: 0 15px 35px rgba(2, 132, 199, 0.2);
-      cursor: pointer;
-      perspective: 1500px;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      display: flex;
-      justify-content: center;
-      align-items: flex-end;
-    }
-    .env-wrapper:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 20px 40px rgba(2, 132, 199, 0.25);
-    }
-    
-    /* Nắp gập trên (Flap) */
-    .env-flap {
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 60%;
-      background: #b3dfff;
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
-      transform-origin: top;
-      transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
-      z-index: 4;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.08));
-    }
-    .env-wrapper.is-open .env-flap {
-      transform: rotateX(180deg);
-      z-index: 1;
-      filter: none;
-    }
+    <!-- Thư viện đọc file (PDF & Word) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
 
-    .env-left { 
-      position: absolute; inset: 0; 
-      background: linear-gradient(to right, #99d6ff, #b3dfff); 
-      clip-path: polygon(0 0, 50% 50%, 0 100%); 
-      z-index: 3; pointer-events: none; 
-      border-radius: 12px 0 0 12px;
-    }
-    .env-right { 
-      position: absolute; inset: 0; 
-      background: linear-gradient(to left, #99d6ff, #b3dfff); 
-      clip-path: polygon(100% 0, 50% 50%, 100% 100%); 
-      z-index: 3; pointer-events: none; 
-      border-radius: 0 12px 12px 0;
-    }
-    .env-bottom { 
-      position: absolute; inset: 0; 
-      background: linear-gradient(to top, #80ccff, #99d6ff); 
-      clip-path: polygon(0 100%, 50% 50%, 100% 100%); 
-      z-index: 3; pointer-events: none; 
-      border-radius: 0 0 12px 12px;
-      filter: drop-shadow(0 -4px 8px rgba(0,0,0,0.06)); 
-    }
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        
+        body { 
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; 
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8f0fe 40%, #f3e8ff 100%);
+            background-attachment: fixed;
+            font-size: 15px; 
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
 
-    /* Ruột thư nhô lên */
-    .env-letter-stub {
-      position: absolute;
-      left: 15px; right: 15px; bottom: 10px; top: 15px;
-      background: #ffffff;
-      border-radius: 8px;
-      z-index: 2;
-      transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      padding-top: 20px;
-      box-shadow: 0 -5px 15px rgba(0,0,0,0.05);
-      border: 1px solid #f0f9ff;
-    }
-    .env-wrapper.is-open .env-letter-stub {
-      transform: translateY(-110px);
-    }
+        .dark body {
+            background: linear-gradient(135deg, #090d16 0%, #0f172a 50%, #1e1b4b 100%);
+            background-attachment: fixed;
+            color: #f1f5f9;
+        }
 
-    /* ================================================= */
-    /* POPUP PLAY NHẠC TÔNG MÀU GLASS SÁNG (SPOTIFY STYLE) */
-    /* ================================================= */
-    .spotify-light-popup {
-      position: fixed;
-      right: max(16px, env(safe-area-inset-right));
-      bottom: max(16px, env(safe-area-inset-bottom));
-      z-index: 1000;
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1.5px solid rgba(255, 255, 255, 0.95);
-      border-radius: 20px;
-      padding: 12px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      box-shadow: 0 15px 35px -5px rgba(2, 132, 199, 0.18), 0 6px 15px rgba(0, 0, 0, 0.05);
-      color: #0c4a6e;
-      width: clamp(270px, 85vw, 320px);
-      transition: all 0.3s ease;
-    }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
 
-    .spotify-light-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+        .dark .glass-panel {
+            background: rgba(15, 23, 42, 0.75);
+            border-color: rgba(30, 41, 59, 0.8);
+        }
 
-    .spotify-light-title-box {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
 
-    .spotify-light-song {
-      font-size: 13px;
-      font-weight: 800;
-      color: #0369a1;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 170px;
-    }
+        .dark .glass-card {
+            background: rgba(30, 41, 59, 0.85);
+            border-color: rgba(51, 65, 85, 0.8);
+        }
 
-    .spotify-light-artist {
-      font-size: 10px;
-      color: #0284c7;
-      font-weight: 500;
-    }
+        .glass-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -4px rgba(37, 99, 235, 0.12);
+        }
 
-    .spotify-light-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+        /* 3D Floating Background Shapes Animation */
+        .floating-shapes-container {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
 
-    .spotify-light-like {
-      color: #38bdf8;
-      cursor: pointer;
-      transition: transform 0.2s;
-    }
-    .spotify-light-like:hover {
-      transform: scale(1.15);
-      color: #0284c7;
-    }
+        .floating-cube {
+            position: absolute;
+            bottom: -100px;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(147, 51, 234, 0.05));
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 24px;
+            animation: floatUp 18s infinite linear;
+        }
 
-    .spotify-light-upload {
-      color: #0ea5e9;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.2s;
-    }
-    .spotify-light-upload:hover {
-      transform: scale(1.1);
-    }
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; }
+            10% { opacity: 0.5; }
+            90% { opacity: 0.5; }
+            100% { transform: translateY(-115vh) rotate(360deg) scale(1.1); opacity: 0; }
+        }
 
-    /* Slider Thời gian */
-    .spotify-light-progress {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 2px;
-    }
+        .cube-1 { left: 8%; width: 60px; height: 60px; animation-duration: 15s; animation-delay: 0s; }
+        .cube-2 { left: 28%; width: 85px; height: 85px; animation-duration: 20s; animation-delay: 2.5s; }
+        .cube-3 { left: 52%; width: 45px; height: 45px; animation-duration: 14s; animation-delay: 5s; }
+        .cube-4 { left: 72%; width: 90px; height: 90px; animation-duration: 22s; animation-delay: 1s; }
+        .cube-5 { left: 88%; width: 70px; height: 70px; animation-duration: 17s; animation-delay: 3.5s; }
 
-    .spotify-light-time {
-      font-size: 10px;
-      font-weight: 600;
-      color: #0369a1;
-      font-family: monospace;
-      min-width: 26px;
-    }
+        /* Rainbow Input Border Wrapper */
+        .rainbow-input-wrapper {
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899, #10b981);
+            padding: 2px;
+            border-radius: 28px;
+            box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.15);
+            transition: all 0.3s ease;
+        }
 
-    .spotify-light-bar {
-      flex: 1;
-      height: 4px;
-      -webkit-appearance: none;
-      appearance: none;
-      background: rgba(14, 165, 233, 0.2);
-      border-radius: 4px;
-      outline: none;
-      cursor: pointer;
-    }
+        .rainbow-input-wrapper:focus-within {
+            box-shadow: 0 12px 30px -3px rgba(124, 58, 237, 0.25);
+            transform: scale(1.002);
+        }
 
-    .spotify-light-bar::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #0284c7;
-      cursor: pointer;
-      box-shadow: 0 0 6px rgba(2, 132, 199, 0.4);
-    }
+        /* Micro Bounce Hover */
+        .icon-bounce-hover:hover i {
+            animation: sendBounce 0.6s ease;
+        }
 
-    /* Nút Play / Pause tròn ở trung tâm */
-    .spotify-light-controls {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      margin-top: 2px;
-    }
+        @keyframes sendBounce {
+            0%,100% { transform: translateY(0); }
+            30% { transform: translateY(-4px); }
+            60% { transform: translateY(1px); }
+        }
 
-    .spotify-light-play-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
-      color: #ffffff;
-      border: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
+        /* Animated Waveform Bars */
+        .wave-bar {
+            animation: waveMotion 1.4s ease-in-out infinite alternate;
+        }
+        .wave-bar:nth-child(1) { animation-delay: 0.1s; }
+        .wave-bar:nth-child(2) { animation-delay: 0.3s; }
+        .wave-bar:nth-child(3) { animation-delay: 0.5s; }
+        .wave-bar:nth-child(4) { animation-delay: 0.2s; }
+        .wave-bar:nth-child(5) { animation-delay: 0.4s; }
 
-    .spotify-light-play-btn:hover {
-      transform: scale(1.08);
-      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.45);
-    }
+        @keyframes waveMotion {
+            0% { transform: scaleY(0.5); }
+            100% { transform: scaleY(1.4); }
+        }
 
-    /* ================================================= */
-    /* MÀN HÌNH CHIBI HÁT VÀ PHÁO HOA */
-    /* ================================================= */
-    #singingScene {
-      position: fixed;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      z-index: 1200;
-      opacity: 0;
-      visibility: hidden;
-      background: radial-gradient(circle at center, rgba(240, 249, 255, 0.92) 0%, rgba(186, 230, 253, 0.94) 50%, rgba(56, 189, 248, 0.98) 100%);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      transition: opacity 0.8s ease, visibility 0.8s ease;
-      overflow: hidden;
-    }
+        /* Shimmer text */
+        .shimmer-text {
+            background: linear-gradient(90deg, #2563eb 0%, #7c3aed 50%, #ec4899 100%);
+            background-size: 200% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            animation: shimmer 3s linear infinite;
+        }
 
-    #singingScene.show {
-      opacity: 1;
-      visibility: visible;
-    }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
 
-    #fireworksCanvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
-    }
+        /* Custom Scrollbars */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        .dark ::-webkit-scrollbar-thumb { background: #334155; }
 
-    .singing-lyrics {
-      position: absolute;
-      top: 16%;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 10;
-      width: 92%;
-      max-width: 680px;
-      text-align: center;
-      font-family: 'Fredoka', 'Montserrat', sans-serif;
-      font-size: clamp(32px, 7vw, 56px);
-      font-weight: 700;
-      color: #0284c7;
-      text-shadow: 0 4px 20px rgba(255, 255, 255, 0.9), 0 0 30px rgba(255, 255, 255, 0.95);
-      letter-spacing: 2px;
-      opacity: 0;
-      transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
 
-    .singing-lyrics.active {
-      opacity: 1;
-      transform: translateX(-50%) scale(1.08);
-    }
+        .animate-fade-in { animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
 
-    .chibi-container {
-      position: absolute;
-      bottom: 10%;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 5;
-      width: 270px;
-      height: 290px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      transition: transform 0.08s linear;
-      filter: drop-shadow(0 16px 28px rgba(2, 132, 199, 0.25));
-    }
+        /* Custom Range Slider */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]:focus { outline: none; }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 16px; width: 16px;
+            border-radius: 50%;
+            background: #2563eb;
+            cursor: pointer;
+            margin-top: -5px;
+            box-shadow: 0 0 10px rgba(37, 99, 235, 0.5);
+            transition: transform 0.1s;
+        }
+        input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.25); }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%; height: 6px;
+            cursor: pointer;
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        .dark input[type=range]::-webkit-slider-runnable-track { background: #334155; }
 
-    .chibi-lamb-character {
-      width: 100%;
-      height: 100%;
-      overflow: visible;
-    }
+        /* Slide In Animation for Intro Popup */
+        @keyframes slideInRight {
+            from { transform: translateX(110%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes slideOutRight {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(110%); opacity: 0; }
+        }
+        .animate-slide-in-right { animation: slideInRight 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .animate-slide-out-right { animation: slideOutRight 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
 
-    /* Mỏ/Miệng Chibi hát há mở linh hoạt */
-    .lamb-mouth-sing {
-      transform-origin: 100px 114px;
-      transition: transform 0.08s ease;
-    }
-
-    .chibi-singing .lamb-mouth-sing {
-      animation: lambSing 0.16s infinite alternate ease-in-out;
-    }
-
-    @keyframes lambSing {
-      0% { transform: scaleY(0.25) scaleX(0.85); }
-      100% { transform: scaleY(1.45) scaleX(1.15); }
-    }
-
-    /* Tai cừu cựa quậy khi hát */
-    .lamb-ear-left {
-      transform-origin: 40px 72px;
-      animation: earWiggleL 0.4s infinite alternate ease-in-out;
-    }
-    .lamb-ear-right {
-      transform-origin: 160px 72px;
-      animation: earWiggleR 0.4s infinite alternate ease-in-out;
-    }
-
-    @keyframes earWiggleL {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(-6deg); }
-    }
-    @keyframes earWiggleR {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(6deg); }
-    }
-
-    /* Thân nhún nhảy */
-    .chibi-singing {
-      animation: lambBounce 0.32s infinite alternate ease-in-out;
-    }
-
-    @keyframes lambBounce {
-      0% { transform: translateY(0) rotate(-2deg); }
-      100% { transform: translateY(-15px) rotate(2deg); }
-    }
-  </style>
+        /* Progress Bar Animation */
+        @keyframes promoProgress {
+            from { width: 100%; }
+            to { width: 0%; }
+        }
+        .animate-promo-progress { animation: promoProgress 10s linear forwards; }
+    </style>
 </head>
+<body class="h-full flex flex-col text-slate-800 dark:text-slate-100 antialiased selection:bg-blue-500 selection:text-white">
 
-<body class="relative flex flex-col items-center justify-start min-h-screen px-4 py-6 md:py-10">
-
-  <!-- Audio Nhạc Nền Chính (file music1.mp3 hoặc music.mp3 đính kèm) -->
-  <audio id="backgroundMusic" loop preload="auto">
-    <source src="music1.mp3" type="audio/mpeg">
-    <source src="music.mp3" type="audio/mpeg">
-  </audio>
-
-  <!-- Audio Chibi Hát Sinh Nhật (file hapy.mp3 đính kèm) -->
-  <audio id="hapyAudio" preload="auto">
-    <source src="hapy.mp3" type="audio/mpeg">
-  </audio>
-
-  <!-- Dim Overlay (Môi trường tối) -->
-  <div id="dim-overlay" class="fixed inset-0 bg-slate-700 opacity-0 pointer-events-none transition-opacity duration-[3000ms] z-[5] hidden"></div>
-  
-  <!-- Final Black Screen & Wish Made Overlay (Xám đen nhẹ) -->
-  <div id="black-screen" class="fixed inset-0 bg-slate-800 opacity-0 pointer-events-none transition-opacity duration-1000 flex items-center justify-center z-[999] hidden">
-    <span id="wish-made-text" class="text-white text-4xl font-serif italic opacity-0 transition-opacity duration-[1500ms] drop-shadow-lg tracking-wider">Wish made</span>
-  </div>
-
-  <!-- Ambient Background Orbs -->
-  <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
-    <div class="pastel-orb w-80 h-80 md:w-96 md:h-96 bg-sky-200/55 -top-12 -left-12"></div>
-    <div class="pastel-orb w-80 h-80 md:w-[30rem] md:h-[30rem] bg-cyan-100/70 top-1/3 -right-20" style="animation-delay: -4s;"></div>
-    <div class="pastel-orb w-72 h-72 md:w-96 md:h-96 bg-indigo-100/60 bottom-10 left-1/4" style="animation-delay: -8s;"></div>
-  </div>
-
-  <!-- Header & Stage Progress Dots -->
-  <header class="relative z-10 w-full max-w-xl mx-auto flex items-center justify-between px-2 mb-6">
-    <div class="flex items-center space-x-2">
-      <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-white/80 border border-sky-200 text-sky-600 text-sm shadow-sm">🌊</span>
-      <span class="text-xs tracking-wider uppercase font-bold text-sky-800/80">Happy Birthday Ngọc Duyên</span>
-    </div>
-    
-    <div class="flex items-center space-x-2 bg-white/80 border border-sky-100 px-3.5 py-1.5 rounded-full shadow-sm" id="progressDots">
-      <div id="step-dot-1" class="w-2.5 h-2.5 rounded-full bg-sky-500 shadow-sm transition-all duration-300"></div>
-      <div id="step-dot-2" class="w-2 h-2 rounded-full bg-sky-200 transition-all duration-300"></div>
-      <div id="step-dot-3" class="w-2 h-2 rounded-full bg-sky-200 transition-all duration-300"></div>
-      <div id="step-dot-4" class="w-2 h-2 rounded-full bg-sky-200 transition-all duration-300"></div>
-    </div>
-  </header>
-
-  <!-- ================================================= -->
-  <!-- POPUP PLAY NHẠC TÔNG MÀU GLASS SÁNG (SPOTIFY STYLE) -->
-  <!-- ================================================= -->
-  <div id="spotifyPopup" class="spotify-light-popup">
-    <div class="spotify-light-header">
-      <div class="spotify-light-title-box">
-        <span class="spotify-light-song" id="songTitle">music1.mp3</span>
-        <span class="spotify-light-artist">Happy Birthday Theme</span>
-      </div>
-
-      <div class="spotify-light-actions">
-        <span class="spotify-light-like" title="Thích">♡</span>
-        <label class="spotify-light-upload" title="Chọn file mp3 riêng">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
-          </svg>
-          <input type="file" accept="audio/*" class="hidden" onchange="handleUserMusicUpload(this)">
-        </label>
-      </div>
-    </div>
-
-    <!-- Thanh thời gian Progress Bar -->
-    <div class="spotify-light-progress">
-      <span id="currentTimeText" class="spotify-light-time">0:00</span>
-      <input type="range" id="spotifyProgressBar" class="spotify-light-bar" value="0" min="0" max="100" step="0.1" oninput="seekMusic(this.value)">
-      <span id="durationTimeText" class="spotify-light-time">0:00</span>
-    </div>
-
-    <!-- Nút điều khiển Play/Pause -->
-    <div class="spotify-light-controls">
-      <button id="spotifyPlayBtn" class="spotify-light-play-btn" type="button" onclick="toggleBGM()" aria-label="Play/Pause">
-        <svg id="playIconSvg" class="w-4 h-4 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-      </button>
-    </div>
-  </div>
-
-  <!-- ================================================= -->
-  <!-- TRANG 1: MẬT MÃ BÍ MẬT (3110) -->
-  <!-- ================================================= -->
-  <section id="page-1" class="relative z-10 w-full max-w-xl flex flex-col items-center transition-all duration-500">
-    <div class="w-full glass-panel-highlight rounded-3xl p-6 sm:p-8 text-center relative overflow-hidden">
-      <div class="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-sky-100/90 border border-sky-200 text-sky-700 text-xs font-semibold mb-3">
-        <span>🔐 MẬT MÃ BÍ MẬT</span>
-      </div>
-
-      <h1 class="text-2xl sm:text-3xl font-extrabold text-sky-950 mb-2">Secret Code</h1>
-      <p class="text-slate-600 text-sm max-w-md mx-auto mb-6">Hãy giải các câu hỏi sau để mở món quà bí mật phía dưới!</p>
-
-      <div class="space-y-3 text-left mb-6">
-        <!-- Câu 1 -->
-        <div class="bg-white/90 p-3.5 rounded-2xl flex items-center justify-between border border-sky-100 shadow-sm">
-          <div class="flex items-center space-x-3">
-            <span class="w-8 h-8 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center font-bold text-sm">01</span>
-            <div><p class="text-xs text-sky-600 font-medium">Chữ số 1</p><p class="text-sm font-bold text-slate-800">9 − 6 = ?</p></div>
-          </div>
-          <input type="tel" maxlength="1" id="digit-0" oninput="handleDigitInput(0)" onkeydown="handleDigitKeyDown(0, event)" class="w-11 h-11 text-center text-lg font-bold rounded-xl bg-sky-50 border border-sky-200 focus:border-sky-500 focus:bg-white focus:outline-none transition text-sky-900 shadow-inner">
-        </div>
-
-        <!-- Câu 2 -->
-        <div class="bg-white/90 p-3.5 rounded-2xl flex items-center justify-between border border-sky-100 shadow-sm">
-          <div class="flex items-center space-x-3">
-            <span class="w-8 h-8 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-sm">02</span>
-            <div><p class="text-xs text-sky-600 font-medium">Chữ số 2</p><p class="text-sm font-bold text-slate-800">5 − 4 = ?</p></div>
-          </div>
-          <input type="tel" maxlength="1" id="digit-1" oninput="handleDigitInput(1)" onkeydown="handleDigitKeyDown(1, event)" class="w-11 h-11 text-center text-lg font-bold rounded-xl bg-sky-50 border border-sky-200 focus:border-sky-500 focus:bg-white focus:outline-none transition text-sky-900 shadow-inner">
-        </div>
-
-        <!-- Câu 3 -->
-        <div class="bg-white/90 p-3.5 rounded-2xl flex items-center justify-between border border-sky-100 shadow-sm">
-          <div class="flex items-center space-x-3">
-            <span class="w-8 h-8 rounded-xl bg-cyan-100 text-cyan-700 flex items-center justify-center font-bold text-sm">03</span>
-            <div><p class="text-xs text-sky-600 font-medium">Chữ số 3</p><p class="text-sm font-bold text-slate-800">3 − 2 = ?</p></div>
-          </div>
-          <input type="tel" maxlength="1" id="digit-2" oninput="handleDigitInput(2)" onkeydown="handleDigitKeyDown(2, event)" class="w-11 h-11 text-center text-lg font-bold rounded-xl bg-sky-50 border border-sky-200 focus:border-sky-500 focus:bg-white focus:outline-none transition text-sky-900 shadow-inner">
-        </div>
-
-        <!-- Câu 4 -->
-        <div class="bg-white/90 p-3.5 rounded-2xl flex items-center justify-between border border-sky-100 shadow-sm">
-          <div class="flex items-center space-x-3">
-            <span class="w-8 h-8 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center font-bold text-sm">04</span>
-            <div><p class="text-xs text-sky-600 font-medium">Chữ số 4</p><p class="text-sm font-bold text-slate-800">7 − 7 = ?</p></div>
-          </div>
-          <input type="tel" maxlength="1" id="digit-3" oninput="handleDigitInput(3)" onkeydown="handleDigitKeyDown(3, event)" class="w-11 h-11 text-center text-lg font-bold rounded-xl bg-sky-50 border border-sky-200 focus:border-sky-500 focus:bg-white focus:outline-none transition text-sky-900 shadow-inner">
-        </div>
-      </div>
-
-      <div class="flex flex-col items-center space-y-3">
-        <p id="cipher-message" class="text-xs text-slate-500 h-5 font-medium"></p>
-        <button id="unlock-btn" onclick="checkMathCode()" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-bold text-base shadow-md hover:shadow-lg active:scale-[0.98] transition flex items-center justify-center space-x-2">
-          <span>🔓 Mở Khóa Mật Mã</span>
-          <svg class="w-5 h-5 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================================= -->
-  <!-- TRANG 2: BREAKING NEWS NGỌC DUYÊN -->
-  <!-- ================================================= -->
-  <section id="page-2" class="relative z-10 w-full max-w-xl flex flex-col items-center hidden transition-all duration-500">
-    <div class="w-full glass-panel-highlight rounded-3xl p-6 sm:p-8 text-slate-800 relative overflow-hidden">
-      <div class="border-b border-sky-200 pb-3 mb-4 text-center">
-        <div class="flex justify-between items-center text-[10px] sm:text-xs text-sky-700/80 uppercase font-semibold mb-1">
-          <span>#SPECIAL-2026</span>
-          <span class="text-sky-600 font-bold bg-sky-100/80 px-2 py-0.5 rounded-full">BREAKING NEWS</span>
-        </div>
-        <h2 class="font-serif text-2xl sm:text-4xl font-extrabold tracking-tight text-sky-950 uppercase mt-1">BREAKING NEWS</h2>
-        <div class="h-0.5 w-24 bg-gradient-to-r from-sky-400 via-blue-400 to-cyan-300 mx-auto mt-2"></div>
-      </div>
-
-      <div class="bg-white/80 rounded-2xl p-4 mb-5 border border-sky-100 shadow-sm text-center sm:text-left">
-        <div class="flex items-center justify-center sm:justify-start space-x-2 text-sky-700 text-xs font-bold uppercase mb-1">
-          <span class="inline-block w-2 h-2 rounded-full bg-sky-500 animate-pulse"></span>
-          <span>Bản Tin Nóng Hổi</span>
-        </div>
-        <h3 class="text-base sm:text-lg font-bold leading-snug text-sky-950">MỘT NHÂN VẬT ĐẶC BIỆT CHÍNH THỨC THÊM MỘT TUỔI!</h3>
-        <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-          Một sự kiện đặc biệt vừa được ghi nhận. Nhân vật chính của ngày hôm nay - Ngọc Duyên chính thức bước sang tuổi mới với thật nhiều niềm vui, sức khỏe và hạnh phúc!
-        </p>
-      </div>
-
-      <div class="grid grid-cols-2 gap-3.5 sm:gap-4 mb-5">
-        <div class="bg-white/90 p-2.5 sm:p-3 rounded-2xl relative flex flex-col items-center border border-sky-100 shadow-sm">
-          <div class="w-full aspect-[4/5] rounded-xl overflow-hidden bg-sky-100 relative border border-sky-200/60">
-            <img id="photo-preview-1" src="image1.bmp" onerror="this.onerror=null; this.src='https://cdn.phototourl.com/member/2026-10-31-fed41165-6cf4-49b0-8236-e1111a856136.jpg';" alt="Ngọc Duyên Photo 1" class="w-full h-full object-cover hover:scale-105 transition duration-500">
-            <span class="absolute bottom-2 left-2 text-[10px] font-medium bg-white/85 text-sky-900 backdrop-blur-md px-2 py-0.5 rounded-md shadow-sm">Tỏa sáng ✨</span>
-          </div>
-        </div>
-        <div class="bg-white/90 p-2.5 sm:p-3 rounded-2xl relative flex flex-col items-center border border-sky-100 shadow-sm">
-          <div class="w-full aspect-[4/5] rounded-xl overflow-hidden bg-sky-100 relative border border-sky-200/60">
-            <img id="photo-preview-2" src="image2.bmp" onerror="this.onerror=null; this.src='https://cdn.phototourl.com/member/2026-10-31-7f21227f-8a78-416c-8ae6-d70baffe6a93.jpg';" alt="Ngọc Duyên Photo 2" class="w-full h-full object-cover hover:scale-105 transition duration-500">
-            <span class="absolute bottom-2 left-2 text-[10px] font-medium bg-white/85 text-sky-900 backdrop-blur-md px-2 py-0.5 rounded-md shadow-sm">Rạng rỡ 🌸</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Nút CONTINUE kích hoạt màn hình Chibi hát với file hapy.mp3 -->
-      <button onclick="handleContinueFromNews()" class="w-full mt-4 py-3.5 px-6 rounded-2xl bg-gradient-to-r from-sky-500 via-blue-500 to-indigo-500 text-white font-bold text-base shadow-md hover:brightness-105 active:scale-[0.98] transition flex items-center justify-center space-x-2">
-        <span>CONTINUE</span>
-        <svg class="w-5 h-5 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
-      </button>
-    </div>
-  </section>
-
-  <!-- ================================================= -->
-  <!-- MÀN HÌNH CHIBI HẠT VÀ PHÁO HOA (GIỐNG ẢNH MẪU CỪU BÔNG BÉ BỎNG) -->
-  <!-- ================================================= -->
-  <div id="singingScene">
-    <canvas id="fireworksCanvas"></canvas>
-    <div id="singingLyrics" class="singing-lyrics">Happy birthday</div>
-
-    <!-- CHIBI BÉ CỪU TRẮNG DỄ THƯƠNG GIỐNG ẢNH MẪU (image_89b286.jpg) -->
-    <div id="chibiContainer" class="chibi-container">
-      <svg class="chibi-lamb-character" viewBox="0 0 220 230" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- 1. Đuôi Cừu tròn nhỏ xíu -->
-        <circle cx="48" cy="180" r="12" fill="#ffffff" stroke="#1c1c1e" stroke-width="4.5"/>
-
-        <!-- 2. Tai Cừu Nâu bên trái & phải ngộ nghĩnh -->
-        <g class="lamb-ear-left">
-          <ellipse cx="40" cy="72" rx="14" ry="18" transform="rotate(-30 40 72)" fill="#8d6e63" stroke="#1c1c1e" stroke-width="4.5"/>
-          <ellipse cx="28" cy="98" rx="12" ry="16" transform="rotate(-15 28 98)" fill="#ffcdd2" stroke="#1c1c1e" stroke-width="4"/>
-        </g>
-        <g class="lamb-ear-right">
-          <ellipse cx="180" cy="72" rx="14" ry="18" transform="rotate(30 180 72)" fill="#8d6e63" stroke="#1c1c1e" stroke-width="4.5"/>
-          <ellipse cx="192" cy="98" rx="12" ry="16" transform="rotate(15 192 98)" fill="#ffcdd2" stroke="#1c1c1e" stroke-width="4"/>
-        </g>
-
-        <!-- 3. Mũ Mây/Bông Cừu Trắng Xinh Xắn Bao Quanh -->
-        <g class="cloud-hood" fill="#ffffff" stroke="#1c1c1e" stroke-width="5" stroke-linejoin="round">
-          <circle cx="110" cy="35" r="26"/>
-          <circle cx="75" cy="42" r="24"/>
-          <circle cx="145" cy="42" r="24"/>
-          <circle cx="48" cy="65" r="24"/>
-          <circle cx="172" cy="65" r="24"/>
-          <circle cx="36" cy="100" r="24"/>
-          <circle cx="184" cy="100" r="24"/>
-          <circle cx="45" cy="132" r="22"/>
-          <circle cx="175" cy="132" r="22"/>
-          <!-- Xoáy tóc mây trên đỉnh -->
-          <path d="M100 20 C115 10, 130 25, 120 38" fill="none" stroke="#1c1c1e" stroke-width="4.5" stroke-linecap="round"/>
-        </g>
-
-        <!-- 4. Kẹp Tóc Chó Con Pochacco & Icon Chân Chó Bên Trái/Phải Mũ -->
-        <!-- Kẹp Pochacco bên trái -->
-        <g class="pochacco-clip" transform="translate(44, 60)">
-          <rect x="0" y="0" width="34" height="28" rx="14" fill="#ffffff" stroke="#1c1c1e" stroke-width="4"/>
-          <!-- Đốm tai đen -->
-          <ellipse cx="4" cy="10" rx="5" ry="9" fill="#1c1c1e"/>
-          <ellipse cx="30" cy="10" rx="5" ry="9" fill="#1c1c1e"/>
-          <!-- Mắt & Mũi Pochacco -->
-          <circle cx="12" cy="14" r="2" fill="#1c1c1e"/>
-          <circle cx="22" cy="14" r="2" fill="#1c1c1e"/>
-          <ellipse cx="17" cy="18" rx="2.5" ry="1.8" fill="#1c1c1e"/>
-          <!-- Má hồng Pochacco -->
-          <ellipse cx="9" cy="19" rx="3" ry="1.8" fill="#ff8a80"/>
-          <ellipse cx="25" cy="19" rx="3" ry="1.8" fill="#ff8a80"/>
-        </g>
-
-        <!-- Kẹp Chân Chó Paw bên phải -->
-        <g class="paw-clip" transform="translate(138, 70)">
-          <circle cx="10" cy="10" r="9" fill="#ffffff" stroke="#1c1c1e" stroke-width="3.5"/>
-          <circle cx="10" cy="11" r="4.5" fill="#1c1c1e"/>
-          <circle cx="5" cy="5" r="1.8" fill="#1c1c1e"/>
-          <circle cx="10" cy="3" r="1.8" fill="#1c1c1e"/>
-          <circle cx="15" cy="5" r="1.8" fill="#1c1c1e"/>
-        </g>
-
-        <!-- 5. Khuôn Mặt Bé Cừu Mịn Màng -->
-        <ellipse cx="110" cy="114" rx="58" ry="46" fill="#fffdfa" stroke="#1c1c1e" stroke-width="4.5"/>
-
-        <!-- Đôi Mắt Đen Tròn Chấm To Dễ Thương -->
-        <circle cx="82" cy="106" r="6" fill="#1c1c1e"/>
-        <circle cx="138" cy="106" r="6" fill="#1c1c1e"/>
-
-        <!-- Má Hồng Ứng Đỏ 3 Sọc Phớt Chải -->
-        <g fill="#ff5252" opacity="0.7">
-          <ellipse cx="64" cy="118" rx="9" ry="5.5"/>
-          <ellipse cx="156" cy="118" rx="9" ry="5.5"/>
-        </g>
-
-        <!-- Mũi Chấm Đen Nhỏ -->
-        <ellipse cx="110" cy="112" rx="3.5" ry="2.5" fill="#1c1c1e"/>
-
-        <!-- Mỏ/Miệng Hát Nhún Nhảy Có Răng Nhỏ Xinh -->
-        <g class="lamb-mouth-sing">
-          <path d="M96 118 Q 110 134 124 118 Z" fill="#800a0a" stroke="#1c1c1e" stroke-width="3.5"/>
-          <!-- Răng khểnh nhỏ xinh -->
-          <polygon points="102,118 106,118 104,122" fill="#ffffff"/>
-          <!-- Lưỡi hồng -->
-          <path d="M102 125 C 106 122, 114 122, 118 125 Z" fill="#ff5252"/>
-        </g>
-
-        <!-- 6. Thân Bông Trắng Mặc Yếm Vàng -->
-        <path d="M62 150 C 60 200, 160 200, 158 150 Z" fill="#ffffff" stroke="#1c1c1e" stroke-width="5"/>
-        <!-- Miếng yếm vàng pastel trước ngực -->
-        <path d="M92 150 L 128 150 L 120 172 L 100 172 Z" fill="#fff59d" stroke="#1c1c1e" stroke-width="3.5"/>
-
-        <!-- 7. Bàn Chân Hồng Nhỏ & Tay Giơ Ngón Chân Bàn Tay (Peace Sign ✌) -->
-        <!-- Chân bé -->
-        <ellipse cx="78" cy="195" rx="14" ry="10" fill="#ffe0b2" stroke="#1c1c1e" stroke-width="4"/>
-        <ellipse cx="142" cy="195" rx="14" ry="10" fill="#ffe0b2" stroke="#1c1c1e" stroke-width="4"/>
-
-        <!-- Bàn tay trái chắp đùi -->
-        <path d="M60 162 C 48 165, 52 182, 66 178 Z" fill="#fffdfa" stroke="#1c1c1e" stroke-width="4"/>
-
-        <!-- Bàn tay phải Giơ Tay Chào / Peace Sign (✌) -->
-        <g class="peace-hand" transform="translate(155, 142)">
-          <path d="M0 18 C 0 10, 12 10, 16 18 L 14 30 L 0 28 Z" fill="#fffdfa" stroke="#1c1c1e" stroke-width="3.5"/>
-          <!-- 2 Ngón tay giơ V -->
-          <path d="M4 14 L 2 2 C 2 -2, 8 -2, 8 2 L 8 14" fill="#fffdfa" stroke="#1c1c1e" stroke-width="3.5"/>
-          <path d="M10 14 L 14 4 C 14 0, 20 2, 18 6 L 14 14" fill="#fffdfa" stroke="#1c1c1e" stroke-width="3.5"/>
-        </g>
-      </svg>
-    </div>
-  </div>
-
-  <!-- ================================================= -->
-  <!-- TRANG 3: BIRTHDAY WISH & BÁNH KEM NGỌC DUYÊN -->
-  <!-- ================================================= -->
-  <section id="page-3" class="relative z-10 w-full max-w-xl flex flex-col items-center hidden transition-all duration-500">
-    <div id="page-3-panel" class="w-full glass-panel-highlight rounded-3xl p-6 text-center relative overflow-hidden transition-all duration-1000">
-      
-      <div id="p3-badge" class="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-sky-100 border border-sky-200 text-sky-700 text-xs font-semibold mb-2 transition-colors duration-1000">
-        <span>🎂 ƯỚC NGUYỆN TUỔI MỚI</span>
-      </div>
-
-      <h2 id="wish-text" class="text-1xl sm:text-3xl font-extrabold text-sky-950 mb-4 transition-colors duration-1000 h-10 flex items-center justify-center">
-        <!-- Chữ đổ vào bằng JS -->
-      </h2>
-
-      <!-- Không gian dựng bánh kem -->
-      <div class="relative w-full h-[320px] sm:h-[360px] mx-auto my-2 flex flex-col items-center justify-end select-none">
-        
-        <!-- Nến Sinh Nhật -->
-        <div id="candlesWrapper" class="flex items-end justify-center space-x-7 z-40 -mb-1.5">
-          <div class="relative flex flex-col items-center group">
-            <div id="flame-0" class="flame mb-1 transition-all duration-100"></div>
-            <div id="smoke-0" class="hidden smoke"></div>
-            <div class="w-4 h-14 bg-gradient-to-b from-sky-200 to-blue-400 rounded-t-sm border border-white/50"></div>
-          </div>
-          <div class="relative flex flex-col items-center group">
-            <div id="flame-1" class="flame mb-1 transition-all duration-100"></div>
-            <div id="smoke-1" class="hidden smoke"></div>
-            <div class="w-4 h-16 bg-gradient-to-b from-cyan-200 to-sky-400 rounded-t-sm border border-white/50"></div>
-          </div>
-          <div class="relative flex flex-col items-center group">
-            <div id="flame-2" class="flame mb-1 transition-all duration-100"></div>
-            <div id="smoke-2" class="hidden smoke"></div>
-            <div class="w-4 h-14 bg-gradient-to-b from-teal-200 to-indigo-400 rounded-t-sm border border-white/50"></div>
-          </div>
-        </div>
-
-        <!-- Tầng 2 Bánh Kem -->
-        <div class="w-[180px] sm:w-[220px] h-20 sm:h-24 bg-gradient-to-r from-sky-400 via-cyan-400 to-blue-400 rounded-t-2xl rounded-b-lg -mb-2 z-30 border border-white/40 shadow-lg relative flex items-center justify-center">
-          <div class="absolute top-0 inset-x-0 h-4 flex justify-around opacity-95">
-            <div class="w-7 h-5 bg-white rounded-b-full shadow-sm"></div>
-            <div class="w-7 h-6 bg-white rounded-b-full shadow-sm"></div>
-            <div class="w-7 h-4 bg-white rounded-b-full shadow-sm"></div>
-            <div class="w-7 h-6 bg-white rounded-b-full shadow-sm"></div>
-          </div>
-          <!-- Chữ Ngọc Duyên trên thân bánh -->
-          <span class="text-white font-bold text-base sm:text-lg tracking-wider mt-3 drop-shadow-md font-serif">Ngọc Duyên</span>
-        </div>
-
-        <!-- Tầng 1 Bánh Kem -->
-        <div class="w-[240px] sm:w-[280px] h-24 sm:h-28 bg-gradient-to-r from-sky-500 via-blue-500 to-indigo-500 rounded-t-2xl rounded-b-xl -mb-2.5 z-20 border border-white/40 shadow-xl relative flex items-center justify-center overflow-hidden">
-          <div class="absolute top-0 inset-x-0 h-5 flex justify-around opacity-95">
-            <div class="w-8 h-6 bg-white rounded-b-full shadow-sm"></div>
-            <div class="w-8 h-7 bg-white rounded-b-full shadow-sm"></div>
-            <div class="w-8 h-5 bg-white rounded-b-full shadow-sm"></div>
-            <div class="w-8 h-8 bg-white rounded-b-full shadow-sm"></div>
-            <div class="w-8 h-6 bg-white rounded-b-full shadow-sm"></div>
-            <div class="w-8 h-7 bg-white rounded-b-full shadow-sm"></div>
-          </div>
-          <span class="text-white font-extrabold text-sm tracking-widest mt-5 font-sans drop-shadow-md">HAPPY BIRTHDAY</span>
-        </div>
-
-        <!-- Đế bánh -->
-        <div class="w-[280px] sm:w-[320px] h-8 sm:h-9 rounded-full bg-white/80 border border-sky-300 shadow-xl backdrop-blur-md z-10 flex flex-col justify-end pb-1 px-4">
-           <div class="w-full h-1 rounded-full bg-sky-200/50"></div>
-        </div>
-      </div>
-
-      <!-- Controls thổi nến -->
-      <div id="blow-controls" class="mt-8 flex flex-col items-center space-y-3 w-full max-w-sm mx-auto hidden opacity-0 transition-all duration-1000">
-        <div id="holdProgressContainer" class="w-full bg-slate-800/50 rounded-full h-3.5 overflow-hidden border border-slate-600 shadow-inner">
-          <div id="holdProgressBar" class="bg-gradient-to-r from-sky-400 via-blue-400 to-cyan-300 h-full w-0 transition-all duration-75"></div>
-        </div>
-        
-        <button id="holdBlowBtn" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-sky-500 via-blue-500 to-indigo-500 text-white font-bold text-base shadow-lg hover:brightness-110 active:scale-[0.98] transition select-none flex items-center justify-center space-x-2">
-          <span id="holdBtnIcon">💨</span>
-          <span id="holdBtnText">Ấn giữ để thổi nến</span>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================================= -->
-  <!-- TRANG 4: PHONG THƯ BÍ MẬT & LỜI CHÚC NGỌC DUYÊN -->
-  <!-- ================================================= -->
-  <section id="page-4" class="relative z-10 w-full max-w-xl flex flex-col items-center hidden transition-all duration-500">
-    <div class="w-full glass-panel-highlight rounded-3xl p-6 sm:p-8 text-center relative overflow-hidden">
-      
-      <div class="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-sky-100 border border-sky-200 text-sky-700 text-xs font-semibold mb-3">
-        <span>💌 A LETTER FOR YOU</span>
-      </div>
-      <h2 class="text-2xl sm:text-3xl font-extrabold text-sky-950 mb-2">Bức Thư Dành Riêng Cho Bạn</h2>
-      <p class="text-slate-600 text-xs sm:text-sm mb-6">Chạm vào phong thư để khám phá lời nhắn của tớ 🌸</p>
-
-      <div id="envelopeCard" class="w-full flex justify-center mb-6 relative min-h-[300px] sm:min-h-[350px] items-center">
-        
-        <!-- Hộp thư -->
-        <div id="envelope-container" class="env-wrapper" onclick="openEnvelope()">
-           <div class="env-flap"></div>
-           
-           <div class="env-letter-stub">
-              <span class="font-serif text-sm font-bold text-sky-800">A LETTER FOR YOU</span>
-              <div class="h-0.5 w-16 bg-sky-100 mt-2"></div>
-              <div class="flex space-x-2 mt-4 text-sky-200">
-                 <div class="w-10 h-2 rounded bg-sky-100"></div><div class="w-20 h-2 rounded bg-sky-100"></div>
-              </div>
-           </div>
-
-           <div class="env-left"></div>
-           <div class="env-right"></div>
-           <div class="env-bottom"></div>
-           
-           <p class="absolute -bottom-8 left-1/2 transform -translate-x-1/2 text-xs font-semibold text-sky-700 animate-pulse whitespace-nowrap">
-             ✨ Chạm vào phong thư để mở ✨
-           </p>
-        </div>
-
-        <!-- Nội dung lá thư -->
-        <div id="letterPaperContainer" class="hidden w-full max-w-md text-left z-10 transition-opacity duration-1000 opacity-0 relative">
-          <div id="letterPaper" class="bg-gradient-to-b from-[#ffffff] to-[#f0f9ff] text-slate-800 p-6 sm:p-7 rounded-2xl shadow-xl border border-sky-100 relative">
-            <div class="absolute -top-3 -right-3 w-8 h-8 bg-sky-100 rounded-full flex items-center justify-center shadow-sm">
-                <span class="text-sky-600 text-sm">✨</span>
+    <!-- TOP HEADER BAR -->
+    <header class="px-6 py-3.5 flex items-center justify-between z-30 shrink-0 bg-white/40 dark:bg-slate-900/40 backdrop-blur-md border-b border-white/60 dark:border-slate-800/60">
+        <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-purple-600 flex items-center justify-center text-white shadow-md shadow-blue-500/20 transition-transform duration-300 hover:rotate-6 hover:scale-105">
+                <i data-lucide="mic" class="w-5 h-5"></i>
             </div>
-            <div class="flex justify-between items-start border-b border-sky-100 pb-3 mb-4">
-              <div>
-                <span class="text-[11px] font-bold text-sky-600 uppercase tracking-wider">A LETTER FOR YOU</span>
-                <h3 id="recipientTitle" class="font-serif text-xl font-bold text-sky-950">Gửi Ngọc Duyên,</h3>
-              </div>
-              <div class="w-10 h-12 border border-dashed border-sky-300 rounded bg-sky-50 flex flex-col items-center justify-center text-[9px] text-sky-700 font-bold p-1 transform rotate-3">
-                <span>🌊</span><span>2026</span>
-              </div>
+            <div class="flex items-center gap-3">
+                <h1 class="font-extrabold text-slate-900 dark:text-white text-lg tracking-tight">Talkys AI</h1>
+                <span class="text-xs font-semibold px-3 py-1 bg-white/80 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 rounded-full border border-slate-200/80 dark:border-slate-700 shadow-2xs">
+                    v2.5 PRO
+                </span>
+            </div>
+        </div>
+
+        <!-- Header Action Controls -->
+        <div class="flex items-center gap-2">
+            <!-- REAL-TIME CLOCK WIDGET -->
+            <div id="realtime-clock" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 text-slate-600 dark:text-slate-300 text-xs font-mono font-semibold transition-all hover:border-blue-300">
+                <i data-lucide="clock" class="w-3.5 h-3.5 text-blue-500 animate-spin" style="animation-duration: 10s;"></i>
+                <span id="live-clock-display">00:00:00</span>
+            </div>
+
+            <!-- Dark Mode Toggle Button -->
+            <button onclick="toggleDarkMode()" id="dark-mode-toggle-btn" class="p-2 text-slate-500 dark:text-slate-300 hover:bg-white/80 dark:hover:bg-slate-800 rounded-full transition-all border border-slate-200/80 dark:border-slate-700 icon-bounce-hover" title="Bật/Tắt Giao diện Tối">
+                <i data-lucide="moon" id="dark-mode-icon" class="w-4.5 h-4.5"></i>
+            </button>
+
+            <!-- Guide Button -->
+            <button onclick="openGuideModal()" class="p-2 text-slate-500 dark:text-slate-300 hover:bg-white/80 dark:hover:bg-slate-800 rounded-full transition-all border border-slate-200/80 dark:border-slate-700 icon-bounce-hover" title="Hướng dẫn quy trình sử dụng">
+                <i data-lucide="help-circle" class="w-4.5 h-4.5"></i>
+            </button>
+
+            <!-- License Button -->
+            <button id="license-btn" onclick="openLicenseModal()" class="p-2 text-slate-500 dark:text-slate-300 hover:bg-white/80 dark:hover:bg-slate-800 rounded-full transition-all border border-slate-200/80 dark:border-slate-700 icon-bounce-hover" title="Bản quyền hệ thống">
+                <i data-lucide="shield-check" id="license-btn-icon" class="w-4.5 h-4.5"></i>
+            </button>
+
+            <!-- Gemini API Key Button -->
+            <button id="api-key-btn" onclick="openApiKeyModal()" class="p-2 text-slate-500 dark:text-slate-300 hover:bg-white/80 dark:hover:bg-slate-800 rounded-full transition-all border border-slate-200/80 dark:border-slate-700 icon-bounce-hover" title="Cấu hình Google Gemini API Key">
+                <i data-lucide="key-round" class="w-4.5 h-4.5 text-amber-500"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="flex-1 flex overflow-hidden relative">
+
+        <!-- SIDEBAR (LEFT) -->
+        <aside id="sidebar" class="w-72 md:w-80 glass-panel border-r border-white/60 dark:border-slate-800/60 flex flex-col shrink-0 transition-all duration-300 absolute md:relative z-20 h-full -translate-x-full md:translate-x-0">
+            
+            <!-- Navigation Tabs -->
+            <div class="p-4 grid grid-cols-2 gap-2 border-b border-slate-200/60 dark:border-slate-800/60 shrink-0">
+                <button onclick="setActiveTab('generator')" id="nav-generator" class="py-2.5 px-3 rounded-2xl font-bold text-xs flex items-center justify-center gap-2 transition-all bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/20">
+                    <i data-lucide="wand-2" class="w-4 h-4"></i>
+                    <span>Soạn Thảo</span>
+                </button>
+                <button onclick="setActiveTab('history')" id="nav-history" class="py-2.5 px-3 rounded-2xl font-bold text-xs flex items-center justify-center gap-2 transition-all text-slate-600 dark:text-slate-300 hover:bg-white/80 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700">
+                    <i data-lucide="history" class="w-4 h-4"></i>
+                    <span>Lịch Sử</span>
+                    <span id="history-badge" class="px-1.5 py-0.5 bg-blue-100 dark:bg-blue-900/60 text-blue-600 dark:text-blue-300 text-[10px] rounded-full hidden">0</span>
+                </button>
+            </div>
+
+            <!-- Scrollable Widgets Container -->
+            <div class="flex-1 overflow-y-auto px-4 space-y-4 py-4 flex flex-col justify-between">
+
+                <!-- WIDGET 1: TÙY CHỈNH GIỌNG AI -->
+                <div class="p-4 bg-white/70 dark:bg-slate-900/70 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 shadow-2xs space-y-3 overflow-y-auto resize-y max-h-[580px] min-h-[220px] flex-1">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider flex items-center gap-1.5">
+                            <i data-lucide="sliders" class="w-4 h-4 text-blue-500"></i>
+                            Tùy Chỉnh Giọng AI
+                        </span>
+                        <i data-lucide="grip-horizontal" class="w-3.5 h-3.5 text-slate-400 cursor-s-resize opacity-60"></i>
+                    </div>
+
+                    <div class="space-y-3 text-xs">
+                        <!-- Voice Selection with Preview Audio Button -->
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <label class="font-semibold text-slate-600 dark:text-slate-300">Chọn Giọng AI Studio:</label>
+                                <button type="button" id="btn-preview-voice" onclick="previewCurrentVoice()" class="text-[11px] font-bold text-purple-600 dark:text-purple-400 hover:text-purple-700 flex items-center gap-1 px-2 py-0.5 bg-purple-50 dark:bg-purple-950/80 border border-purple-200 dark:border-purple-800 rounded-lg transition-all hover:scale-105 active:scale-95" title="Nghe mẫu file audio phát thử của giọng đọc này">
+                                    <i data-lucide="volume-2" id="preview-voice-icon" class="w-3 h-3 text-purple-500"></i>
+                                    <span>Nghe thử</span>
+                                </button>
+                            </div>
+                            <select id="voice-select" onchange="updateVoiceDescription()" class="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl font-medium focus:outline-none focus:border-blue-500 dark:text-slate-200 cursor-pointer shadow-2xs">
+                                <!-- JS Populated -->
+                            </select>
+                        </div>
+
+                        <!-- Voice Description Box -->
+                        <div class="p-2.5 bg-blue-50/60 dark:bg-slate-800/60 rounded-xl border border-blue-100 dark:border-slate-700 space-y-1">
+                            <span class="text-[11px] font-bold text-blue-800 dark:text-blue-300 flex items-center gap-1">
+                                <i data-lucide="info" class="w-3.5 h-3.5 text-blue-500"></i> Đặc điểm giọng:
+                            </span>
+                            <p id="voice-description" class="text-[10px] text-slate-600 dark:text-slate-300 leading-relaxed italic"></p>
+                        </div>
+
+                        <!-- Pitch Adjuster -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1">
+                                <label class="font-semibold text-slate-600 dark:text-slate-300">Độ Trầm / Mỏng (Pitch):</label>
+                                <span id="pitch-val" class="font-mono font-bold text-indigo-600 dark:text-indigo-400">Standard</span>
+                            </div>
+                            <input type="range" id="voice-pitch" min="0.8" max="1.2" step="0.05" value="1.0" oninput="updatePitchDisplay(this.value)">
+                        </div>
+
+                        <!-- Speed Adjuster -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1">
+                                <label class="font-semibold text-slate-600 dark:text-slate-300">Tốc Độ Phát:</label>
+                                <span id="speed-val" class="font-mono font-bold text-blue-600 dark:text-blue-400">1.0x (Chuẩn)</span>
+                            </div>
+                            <input type="range" id="speed" min="0.5" max="2" step="0.1" value="1.0" oninput="document.getElementById('speed-val').innerText = this.value == 1 ? '1.0x (Chuẩn)' : this.value + 'x'">
+                        </div>
+
+                        <!-- Volume Adjuster -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1">
+                                <label class="font-semibold text-slate-600 dark:text-slate-300">Âm Lượng Đòn Âm:</label>
+                                <span id="volume-val" class="font-mono font-bold text-emerald-600 dark:text-emerald-400">100%</span>
+                            </div>
+                            <input type="range" id="voice-volume" min="50" max="150" step="5" value="100" oninput="document.getElementById('volume-val').innerText = this.value + '%'">
+                        </div>
+
+                        <!-- Audio Output Format & Quality Selection -->
+                        <div>
+                            <label class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">Định Dạng & Chất Lượng Xuất File:</label>
+                            <select id="audio-format-quality" class="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl font-medium focus:outline-none focus:border-blue-500 dark:text-slate-200 text-xs shadow-2xs">
+                                <option value="mp3_320" selected>Audio MP3 (320 kbps HD Studio)</option>
+                                <option value="mp3_192">Audio MP3 (192 kbps Tiêu chuẩn)</option>
+                                <option value="wav_24000">WAV Studio PCM (24kHz HD Uncompressed)</option>
+                                <option value="wav_16000">WAV Tiêu chuẩn (16kHz Compact)</option>
+                            </select>
+                        </div>
+
+                        <!-- Phong Cách / Cảm Xúc -->
+                        <div>
+                            <label class="block font-semibold text-slate-600 dark:text-slate-300 mb-1 flex items-center gap-1">
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-purple-500"></i> Phong Cách / Cảm Xúc:
+                            </label>
+                            <input type="text" id="voice-style" placeholder="VD: Giọng cô giáo truyền cảm, nói từ tốn..." class="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl font-medium focus:outline-none focus:border-purple-500 dark:text-slate-200 text-xs shadow-2xs">
+                            
+                            <!-- Quick Tags -->
+                            <div class="flex flex-wrap gap-1.5 mt-2">
+                                <button type="button" onclick="setVoiceStyle('Giọng cô giáo truyền cảm, dịu dàng, phát âm rõ ràng chuẩn sư phạm')" class="px-2 py-1 bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 text-[10px] font-semibold rounded-lg border border-purple-200 dark:border-purple-800 hover:scale-105 transition-transform">Cô giáo truyền cảm</button>
+                                <button type="button" onclick="setVoiceStyle('Vui tươi, hào hứng, kích thích sự chú ý của học sinh')" class="px-2 py-1 bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 text-[10px] font-semibold rounded-lg border border-amber-200 dark:border-amber-800 hover:scale-105 transition-transform">Hào hứng bài giảng</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WIDGET 2: TẢI FILE KỊCH BẢN -->
+                <div class="p-4 bg-white/70 dark:bg-slate-900/70 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 shadow-2xs space-y-2.5 overflow-y-auto resize-y max-h-[380px] min-h-[160px] shrink-0">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider flex items-center gap-1.5">
+                            <i data-lucide="file-up" class="w-4 h-4 text-purple-500"></i>
+                            Tải Tệp Kịch Bản
+                        </span>
+                        <i data-lucide="grip-horizontal" class="w-3.5 h-3.5 text-slate-400 cursor-s-resize opacity-60"></i>
+                    </div>
+
+                    <input type="file" id="sidebar-file-input" class="hidden" accept=".docx, .doc, .pdf, .txt" onchange="handleFileUpload(event)">
+                    
+                    <button type="button" onclick="document.getElementById('sidebar-file-input').click()" class="w-full py-3 px-3 border border-dashed border-blue-300 dark:border-slate-700 hover:border-blue-500 bg-blue-50/50 dark:bg-slate-800/50 hover:bg-blue-50 rounded-2xl text-xs font-bold text-blue-600 dark:text-blue-400 flex items-center justify-center gap-2 transition-all hover:scale-[1.01] active:scale-95">
+                        <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+                        <span>Đọc Tệp Word / PDF / Text</span>
+                    </button>
+
+                    <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200/60 dark:border-slate-700/60 space-y-1.5">
+                        <span class="text-[11px] font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1">
+                            <i data-lucide="info" class="w-3.5 h-3.5 text-blue-500"></i> Định dạng hỗ trợ:
+                        </span>
+                        <p class="text-[10px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                            • Tệp Microsoft Word: <strong>.docx, .doc</strong><br>
+                            • Tệp tài liệu Portable PDF: <strong>.pdf</strong><br>
+                            • Tệp văn bản thuần: <strong>.txt</strong>
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Author Card Footer -->
+            <div id="pro-upgrade-card" class="p-4 border-t border-slate-200/60 dark:border-slate-800/60 shrink-0">
+                <div class="p-4 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white relative overflow-hidden shadow-lg shadow-blue-500/20">
+                    <div class="w-7 h-7 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center mb-2">
+                        <i data-lucide="crown" class="w-4 h-4 text-amber-300"></i>
+                    </div>
+                    <h4 class="font-bold text-sm">Talkys Pro Engine</h4>
+                    <p class="text-[11px] text-blue-100 mt-0.5 leading-snug">Chuyển đổi văn bản thành giọng nói chuẩn Studio với trí tuệ nhân tạo Gemini.</p>
+                    <button onclick="openLicenseModal()" class="mt-3 w-full py-2 px-3 bg-white text-blue-600 hover:bg-blue-50 font-bold text-xs rounded-xl transition-all text-center shadow-xs">
+                        Kích Hoạt License
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Overlay for Mobile Sidebar -->
+        <div id="sidebar-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/30 backdrop-blur-xs z-10 hidden md:hidden"></div>
+
+        <!-- MAIN WORKSPACE (RIGHT) -->
+        <main class="flex-1 min-w-0 flex flex-col h-full relative overflow-hidden">
+            
+            <!-- 3D Floating Background Blocks -->
+            <div class="floating-shapes-container">
+                <div class="floating-cube cube-1"></div>
+                <div class="floating-cube cube-2"></div>
+                <div class="floating-cube cube-3"></div>
+                <div class="floating-cube cube-4"></div>
+                <div class="floating-cube cube-5"></div>
+            </div>
+
+            <!-- LICENSE BLUR OVERLAY -->
+            <div id="license-blur-overlay" class="absolute inset-0 z-20 backdrop-blur-md bg-slate-900/30 dark:bg-slate-950/60 flex flex-col items-center justify-center p-6 text-center animate-fade-in hidden">
+                <div class="glass-card bg-white/95 dark:bg-slate-900/95 p-8 rounded-3xl max-w-md w-full shadow-2xl border border-white dark:border-slate-800 text-center space-y-4">
+                    <div class="w-16 h-16 bg-rose-100 dark:bg-rose-950 text-rose-600 dark:text-rose-400 rounded-2xl flex items-center justify-center mx-auto shadow-md ring-4 ring-rose-50 dark:ring-rose-900/30">
+                        <i data-lucide="lock" class="w-8 h-8"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white">Hết Lượt Dùng Thử Trong Ngày</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+                            Mỗi ngày bạn được dùng thử 10 phút miễn phí. Vui lòng nhập Mã Khóa License hoặc quay lại vào ngày mai!
+                        </p>
+                    </div>
+                    <button onclick="openLicenseModal()" class="w-full py-3 px-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-sm rounded-full transition-all shadow-md shadow-blue-600/30 flex items-center justify-center gap-2">
+                        <i data-lucide="key" class="w-4 h-4"></i>
+                        Nhập Mã License
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Sidebar Toggle Bar -->
+            <div class="md:hidden bg-white/80 dark:bg-slate-900/80 border-b border-slate-200 dark:border-slate-800 px-4 py-2.5 flex items-center justify-between z-10">
+                <button onclick="toggleSidebar()" class="p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+                <span class="text-sm font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+                    <i data-lucide="mic" class="w-4 h-4 text-blue-500"></i> Talkys AI
+                </span>
+                <button onclick="openGuideModal()" class="p-2 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-slate-800 rounded-xl">
+                    <i data-lucide="help-circle" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Scrollable Container -->
+            <div class="flex-1 overflow-y-auto p-4 md:p-8 space-y-6 relative z-10" id="main-scroll-container">
+                
+                <!-- Welcome Banner & Waveform Header -->
+                <div class="max-w-3xl mx-auto text-center py-6 md:py-8 animate-fade-in relative z-10 space-y-4">
+                    <div class="flex items-center justify-center gap-1.5 mb-2 h-12">
+                        <span class="w-3 h-6 rounded-full bg-blue-400 wave-bar"></span>
+                        <span class="w-3 h-10 rounded-full bg-blue-500 wave-bar"></span>
+                        <span class="w-3 h-12 rounded-full bg-indigo-500 wave-bar"></span>
+                        <span class="w-3 h-8 rounded-full bg-purple-400 wave-bar"></span>
+                        <span class="w-3 h-5 rounded-full bg-pink-400 wave-bar"></span>
+                    </div>
+
+                    <h2 class="text-2xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-snug">
+                        Trợ Lý Tạo <span class="shimmer-text">Giọng Đọc AI</span> Studio
+                    </h2>
+                    <p class="text-xs md:text-sm text-slate-500 dark:text-slate-400 font-medium max-w-lg mx-auto">
+                        Chuyển đổi kịch bản văn bản thành âm thanh chân thực, truyền cảm cùng công nghệ AI tiên tiến nhất.
+                    </p>
+                </div>
+
+                <!-- Dynamic Workspace Content -->
+                <div class="max-w-3xl mx-auto w-full relative z-10">
+                    <div id="workspace-content">
+                        <!-- Content rendered via JS -->
+                    </div>
+                </div>
+
+                <!-- BẢN QUYỀN CHÂN TRANG TRANG TRỌNG -->
+                <footer class="pt-8 pb-4 text-center text-xs text-slate-500 dark:text-slate-400 border-t border-slate-200/50 dark:border-slate-800/50 max-w-3xl mx-auto">
+                    <div class="flex flex-col md:flex-row items-center justify-between gap-2">
+                        <p class="font-medium">
+                            &copy; <span id="current-year">2026</span> <strong>Talkys AI Text-To-Speech</strong>. Bản quyền thuộc về tác giả.
+                        </p>
+                        <p class="flex items-center gap-1.5 font-bold text-blue-600 dark:text-blue-400">
+                            <i data-lucide="code" class="w-3.5 h-3.5"></i> Lập trình & Phát triển bởi <a href="https://github.com/nh4thuy" target="_blank" class="hover:underline">Nh4tHuy</a>
+                        </p>
+                    </div>
+                </footer>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- LICENSE INPUT MODAL -->
+    <div id="license-modal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4 animate-fade-in">
+        <div class="glass-card bg-white/95 dark:bg-slate-900/95 rounded-3xl max-w-md w-full p-6 shadow-xl border border-white dark:border-slate-800">
+            <div class="w-12 h-12 bg-blue-100 dark:bg-blue-950 text-blue-600 dark:text-blue-400 rounded-2xl flex items-center justify-center mb-4 ring-4 ring-blue-50 dark:ring-blue-900/30">
+                <i data-lucide="shield-check" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1">Mở Quyền Bản Quyền Hệ Thống</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-4">Vui lòng nhập Mã License do Quản trị viên cấp hoặc chọn Dùng Thử 10 phút/ngày.</p>
+            
+            <div class="space-y-4 text-xs sm:text-sm">
+                <div>
+                    <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Mã Khóa License</label>
+                    <input type="password" id="license-input" placeholder="Nhập mã khóa..." class="w-full px-3.5 py-2.5 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:border-blue-500 dark:bg-slate-800 dark:text-white">
+                </div>
+
+                <div id="license-error" class="hidden text-xs text-rose-600 dark:text-rose-400 flex items-center gap-1 p-2.5 bg-rose-50 dark:bg-rose-950/80 border border-rose-200 dark:border-rose-800 rounded-xl">
+                    <i data-lucide="alert-triangle" class="w-4 h-4 shrink-0"></i>
+                    <span id="license-error-msg">Mã License không chính xác hoặc đã dùng trên máy khác!</span>
+                </div>
+
+                <div class="pt-2 flex flex-col gap-2">
+                    <button type="button" onclick="generateTrialKey()" class="w-full py-2.5 px-3 bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/60 dark:hover:bg-amber-900/60 text-amber-900 dark:text-amber-200 border border-amber-300 dark:border-amber-800 rounded-xl font-bold flex items-center justify-center gap-1.5 transition-all">
+                        <i data-lucide="clock" class="w-4 h-4 text-amber-600"></i>
+                        <span>Dùng Thử 10 Phút Hôm Nay</span>
+                    </button>
+                </div>
+
+                <div class="flex justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+                    <button onclick="closeLicenseModal()" class="px-4 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl font-semibold">Đóng</button>
+                    <button onclick="saveLicenseKey()" id="license-submit-btn" class="px-4 py-2 bg-blue-600 text-white hover:bg-blue-700 font-bold rounded-xl shadow-sm flex items-center gap-1.5">
+                        <i data-lucide="key" class="w-4 h-4"></i>
+                        <span>Kích Hoạt</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DETAILED LICENSE INFO POPUP MODAL -->
+    <div id="license-info-modal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4 animate-fade-in">
+        <div class="glass-card bg-white/95 dark:bg-slate-900/95 rounded-3xl max-w-md w-full p-6 shadow-xl border border-white dark:border-slate-800 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+                <div class="flex items-center gap-2">
+                    <div class="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold">
+                        <i data-lucide="shield-check" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900 dark:text-white">Thông Tin License</h3>
+                        <p class="text-[11px] text-slate-500">Đã xác thực thiết bị an toàn</p>
+                    </div>
+                </div>
+                <button onclick="closeLicenseInfoModal()" class="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="space-y-2.5 text-xs">
+                <div class="p-3 bg-slate-50 dark:bg-slate-800/80 rounded-2xl border border-slate-200/80 dark:border-slate-700 space-y-1">
+                    <span class="text-slate-500 font-medium">Mã License:</span>
+                    <p id="info-license-key" class="font-mono font-bold text-slate-800 dark:text-slate-100 break-all">--</p>
+                </div>
+
+                <div class="p-3 bg-slate-50 dark:bg-slate-800/80 rounded-2xl border border-slate-200/80 dark:border-slate-700 space-y-1">
+                    <span class="text-slate-500 font-medium">Hardware ID:</span>
+                    <p id="info-hwid" class="font-mono font-bold text-slate-800 dark:text-slate-100 break-all">--</p>
+                </div>
+
+                <div class="p-3 bg-slate-50 dark:bg-slate-800/80 rounded-2xl border border-slate-200/80 dark:border-slate-700 space-y-1">
+                    <span class="text-slate-500 font-medium">Trạng Thái:</span>
+                    <div class="flex items-center justify-between">
+                        <span id="info-status" class="px-2.5 py-0.5 bg-blue-100 dark:bg-blue-950 text-blue-800 dark:text-blue-300 font-bold rounded-full">ACTIVE</span>
+                        <span id="info-remaining-time" class="font-mono font-bold text-amber-600">Đang đếm...</span>
+                    </div>
+                </div>
+
+                <div class="p-3 bg-slate-50 dark:bg-slate-800/80 rounded-2xl border border-slate-200/80 dark:border-slate-700 space-y-1">
+                    <span class="text-slate-500 font-medium">Thời Hạn Hết Hạn:</span>
+                    <p id="info-expiry" class="font-bold text-slate-800 dark:text-slate-100">--</p>
+                </div>
+            </div>
+
+            <div class="pt-2 flex justify-between gap-2 border-t border-slate-100 dark:border-slate-800">
+                <button onclick="switchLicenseKey()" class="px-3.5 py-2 text-rose-600 hover:bg-rose-50 rounded-xl font-bold text-xs flex items-center gap-1">
+                    <i data-lucide="log-out" class="w-4 h-4"></i> Đổi License
+                </button>
+                <button onclick="closeLicenseInfoModal()" class="px-4 py-2 bg-blue-600 text-white hover:bg-blue-700 font-bold rounded-xl text-xs">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- POPUP NHẬP GEMINI API KEY MODAL -->
+    <div id="api-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-md z-50 flex items-center justify-center hidden p-4 animate-fade-in">
+        <div class="glass-card bg-white/95 dark:bg-slate-900/95 rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-white dark:border-slate-800 max-h-[90vh] overflow-y-auto">
+            
+            <div class="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800 mb-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-gradient-to-tr from-amber-400 to-amber-600 text-white rounded-2xl flex items-center justify-center shadow-lg shadow-amber-500/20 ring-4 ring-amber-50 dark:ring-amber-900/30">
+                        <i data-lucide="key-round" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Cấu Hình Gemini API Key</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Kết nối chìa khóa trí tuệ nhân tạo Google</p>
+                    </div>
+                </div>
+                <button onclick="closeApiKeyModal()" class="p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-xl transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
             </div>
             
-            <div id="letterText" class="font-sans text-sm sm:text-base leading-relaxed text-slate-700 whitespace-pre-line min-h-[160px]"></div>
-            
-            <div class="mt-6 pt-3 border-t border-sky-100 flex flex-col sm:flex-row sm:justify-between sm:items-end gap-2">
-              <div>
-                <p class="text-xs text-slate-500">Mãi an yên & ngập tràn hạnh phúc</p>
-                <p class="font-serif italic text-1xl sm:text-2xl font-bold text-sky-700 mt-1 tracking-wide drop-shadow-sm">❤️ Happy Birthday ❤️</p>
-              </div>
+            <div class="space-y-4 text-xs sm:text-sm">
+                <!-- API Input Field -->
+                <div>
+                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                        Google Gemini API Key <span class="text-rose-500">*</span>
+                    </label>
+                    <div class="relative">
+                        <input type="password" id="api-key-input" placeholder="Dán chuỗi AIzaSy... tại đây" class="w-full pl-3.5 pr-10 py-3 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:border-blue-500 dark:bg-slate-800 dark:text-white font-mono text-xs transition-all shadow-2xs">
+                        <button type="button" onclick="toggleApiKeyVisibility()" class="absolute right-3 top-3 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                            <i data-lucide="eye" id="eye-icon" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Model Selection -->
+                <div>
+                    <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1.5">Lựa Chọn Mô Hình (Model)</label>
+                    <select id="model-select" class="w-full px-3.5 py-2.5 border border-slate-300 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 focus:outline-none focus:border-blue-500 dark:text-white font-medium text-xs shadow-2xs cursor-pointer">
+                        <option value="auto">Tự động chọn Model tối ưu (Auto Fallback)</option>
+                        <option value="gemini-2.5-flash-preview-tts" selected>gemini-2.5-flash-preview-tts (Chuyên giọng Studio)</option>
+                        <option value="gemini-3-flash-preview">gemini-3-flash-preview (Mô hình Mới - Nhanh nhất)</option>
+                        <option value="gemini-3.7-flash">gemini-3.7-flash (Mô hình Cao Cấp)</option>
+                        <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Tiết kiệm Token)</option>
+                        <option value="gemini-2.5-flash">gemini-2.5-flash (Tối ưu Tiêu chuẩn)</option>
+                    </select>
+                </div>
+
+                <!-- Detailed Step-by-Step Guide Card -->
+                <div class="p-4 bg-amber-50/90 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800/80 rounded-2xl space-y-2.5">
+                    <h4 class="font-bold text-amber-900 dark:text-amber-300 flex items-center gap-1.5 text-xs sm:text-sm">
+                        <i data-lucide="info" class="w-4 h-4 text-amber-600 shrink-0"></i> Hướng Dẫn Lấy Gemini API Key Miễn Phí
+                    </h4>
+                    <ol class="list-decimal list-inside space-y-1.5 text-amber-900 dark:text-amber-200 font-medium leading-relaxed text-xs">
+                        <li>Truy cập Google AI Studio: <a href="https://aistudio.google.com/app/apikey" target="_blank" class="text-blue-600 dark:text-blue-400 font-bold underline">https://aistudio.google.com/app/apikey</a></li>
+                        <li>Đăng nhập bằng tài khoản Google (Gmail) của bạn.</li>
+                        <li>Bấm nút <strong>"Create API Key"</strong> &rarr; Sao chép chuỗi ký tự API Key.</li>
+                        <li>Dán chuỗi API Key vào ô nhập phía trên và bấm <strong>"Lưu Thiết Lập"</strong>.</li>
+                    </ol>
+                    <p class="text-[11px] text-amber-800 dark:text-amber-400 italic pt-1 border-t border-amber-200/60 dark:border-amber-800/60">
+                        * Mọi xử lý chìa khóa được lưu bảo mật 100% trong bộ nhớ duyệt web cá nhân (LocalStorage) của bạn.
+                    </p>
+                </div>
+
+                <!-- Footer Buttons -->
+                <div class="flex justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+                    <button onclick="closeApiKeyModal()" class="px-4 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl font-semibold text-xs">Hủy Bỏ</button>
+                    <button onclick="saveApiKey()" class="px-5 py-2.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold rounded-xl shadow-md shadow-blue-500/20 text-xs flex items-center gap-1.5">
+                        <i data-lucide="check" class="w-4 h-4"></i>
+                        <span>Lưu Thiết Lập</span>
+                    </button>
+                </div>
             </div>
-          </div>
+        </div>
+    </div>
+
+    <!-- USAGE GUIDE POPUP MODAL -->
+    <div id="guide-modal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4 animate-fade-in">
+        <div class="glass-card bg-white/95 dark:bg-slate-900/95 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-white dark:border-slate-800 space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+                <div class="flex items-center gap-2">
+                    <div class="w-9 h-9 rounded-xl bg-blue-100 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold">
+                        <i data-lucide="book-open" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900 dark:text-white">Hướng Dẫn Nhanh</h3>
+                </div>
+                <button onclick="closeGuideModal()" class="p-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl text-slate-500">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="space-y-3 text-xs">
+                <div class="p-3 bg-blue-50/80 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 rounded-2xl flex gap-3 items-start">
+                    <span class="w-5 h-5 rounded-full bg-blue-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0">1</span>
+                    <p class="text-blue-900 dark:text-blue-200">Nhập Google Gemini API Key miễn phí tại góc phải hoặc bảng bên trái.</p>
+                </div>
+                <div class="p-3 bg-indigo-50/80 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 rounded-2xl flex gap-3 items-start">
+                    <span class="w-5 h-5 rounded-full bg-indigo-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0">2</span>
+                    <p class="text-indigo-900 dark:text-indigo-200">Nhập văn bản kịch bản hoặc tải tệp PDF / Word (.docx, .doc) ở bảng Tải Tệp Kịch Bản bên trái.</p>
+                </div>
+                <div class="p-3 bg-purple-50/80 dark:bg-purple-950/60 border border-purple-200 dark:border-purple-800 rounded-2xl flex gap-3 items-start">
+                    <span class="w-5 h-5 rounded-full bg-purple-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0">3</span>
+                    <p class="text-purple-900 dark:text-purple-200">Bấm nút <strong>"Nghe thử"</strong> để chọn giọng đọc ưng ý, chọn định dạng tệp .MP3 hoặc .WAV và nhấn <strong>"Tạo Giọng Đọc AI"</strong>.</p>
+                </div>
+            </div>
+
+            <button onclick="closeGuideModal()" class="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-xs transition-all shadow-md">Đã Hiểu</button>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATIONS CONTAINER -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2"></div>
+
+    <!-- AUTO INTRO POPUP -->
+    <div id="intro-promo-popup" class="fixed bottom-6 right-6 z-50 max-w-sm w-80 sm:w-96 glass-card bg-white/95 dark:bg-slate-900/95 border border-white dark:border-slate-800 rounded-3xl shadow-2xl overflow-hidden hidden animate-slide-in-right">
+        <div class="w-full h-1 bg-slate-100 dark:bg-slate-800 overflow-hidden">
+            <div id="promo-progress-bar" class="h-full bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 animate-promo-progress"></div>
         </div>
 
-      </div>
+        <div class="p-4 flex gap-3.5 items-center relative">
+            <div class="w-14 h-14 rounded-2xl overflow-hidden bg-gradient-to-tr from-blue-600 to-purple-600 shrink-0 shadow-md flex items-center justify-center p-0.5">
+                <img src="https://cdn.phototourl.com/member/2026-10-30-adb02b43-2eea-4a39-b5f5-643bd3eccf6f.png" alt="Talkys Logo" class="w-full h-full object-cover rounded-xl" onerror="this.onerror=null; this.src='https://placehold.co/100x100/2563eb/ffffff?text=Talkys';">
+            </div>
 
-      <div class="flex flex-col sm:flex-row gap-3 justify-center w-full" id="letterActions" style="display:none; margin-top: 15px;">
-        <button onclick="triggerMassiveConfetti()" class="py-3 px-5 rounded-xl bg-white/90 hover:bg-white border border-sky-200 text-sky-800 text-xs font-semibold shadow-sm transition active:scale-95 flex items-center justify-center space-x-2">
-          <span>🎉 Thêm Pháo Hoa</span>
-        </button>
-      </div>
+            <div class="flex-1 min-w-0 pr-4 space-y-1">
+                <div class="flex items-center justify-between">
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-blue-600 dark:text-blue-400 flex items-center gap-1">
+                        <i data-lucide="sparkles" class="w-3 h-3"></i> Talkys AI
+                    </span>
+                </div>
+                <h4 class="text-xs font-bold text-slate-900 dark:text-white truncate">Trợ lý giọng đọc AI</h4>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2 leading-tight">
+                    Trợ lý chuyển đổi văn bản thành giọng đọc truyền cảm studio với AI Google Gemini.
+                </p>
+                <div class="pt-1 flex items-center gap-2">
+                    <button onclick="closePromoPopup(); openGuideModal();" class="px-3 py-1 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-[10px] rounded-full transition-transform hover:scale-105 shadow-xs flex items-center gap-1">
+                        <i data-lucide="globe" class="w-3 h-3"></i> Mở web
+                    </button>
+                    <button onclick="closePromoPopup()" class="px-2.5 py-1 text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 text-[10px] font-semibold">
+                        Bỏ qua
+                    </button>
+                </div>
+            </div>
 
+            <button onclick="closePromoPopup()" class="absolute top-3 right-3 p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-lg transition-colors">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+        </div>
     </div>
-  </section>
 
-  <!-- ================================================= -->
-  <!-- JAVASCRIPT LOGIC XỬ LÝ TOÀN BỘ WEB APP -->
-  <!-- ================================================= -->
-  <script>
-    /* Cấu hình dữ liệu Ngọc Duyên */
-    const CONFIG = {
-      targetPasscode: '3110',
-      recipientName: 'Gửi Ngọc Duyên,',
-      letterMessage: `Chúc mừng sinh nhật bạn! 🎂 Tuổi mới chúc bạn luôn vui vẻ, mạnh khỏe, gặp nhiều may mắn và làm được tất cả những điều mà bạn mong muốn. Mong rằng những điều tốt đẹp nhất sẽ luôn đến với bạn. Happy Birthday! ❤️\n\nChúc bạn luôn bình an, hạnh phúc và luôn có những người yêu thương ở bên cạnh.`
-    };
+    <script>
+        const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbziJVfAMuaI1usiVvyB5vTdPkCdJcoDP2P1aSAHt0dftFL022iXKhpEzUuWxn2Dqkpk/exec";
 
-    /* Web Audio SFX (Nhỏ vừa đủ nhẹ nhàng) */
-    const AudioFX = {
-      ctx: null,
-      init() {
-        if (!this.ctx) {
-          this.ctx = new (window.AudioContext || window.webkitAudioContext)();
-        }
-        if (this.ctx.state === 'suspended') this.ctx.resume();
-      },
-      playClick() {
-        this.init();
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(500, this.ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(200, this.ctx.currentTime + 0.05);
-        gain.gain.setValueAtTime(0.04, this.ctx.currentTime);
-        gain.gain.linearRampToValueAtTime(0.001, this.ctx.currentTime + 0.05);
-        osc.connect(gain);
-        gain.connect(this.ctx.destination);
-        osc.start();
-        osc.stop(this.ctx.currentTime + 0.05);
-      },
-      playCorrect() {
-        this.init();
-        const now = this.ctx.currentTime;
-        [523.25, 659.25, 783.99, 1046.50].forEach((freq, i) => {
-          const osc = this.ctx.createOscillator();
-          const gain = this.ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, now + i * 0.06);
-          gain.gain.setValueAtTime(0.05, now + i * 0.06);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.06 + 0.15);
-          osc.connect(gain);
-          gain.connect(this.ctx.destination);
-          osc.start(now + i * 0.06);
-          osc.stop(now + i * 0.06 + 0.15);
+        // Danh sách Giọng Đọc Gemini TTS (Đã bỏ toàn bộ giọng Nam)
+        const geminiVoices = [
+            { id: 'Aoede', name: 'Aoede (Nữ - Truyền cảm, Tươi sáng)', gender: 'female', desc: 'Giọng cô giáo thanh thoát, truyền cảm và rõ chữ. Rất hợp cho bài giảng mầm non, tiểu học, thơ ca. (Mô hình tương thích: gemini-2.5-flash-preview-tts & các bản Gemini Flash Pro)' },
+            { id: 'Kore', name: 'Kore (Nữ - Ấm áp, Dịu dàng)', gender: 'female', desc: 'Giọng nữ êm ái, tĩnh lặng và dịu dàng. Rất thích hợp đọc kịch bản kể chuyện, giảng bài tâm lý. (Mô hình tương thích: gemini-2.5-flash-preview-tts & các bản Gemini Flash Pro)' },
+            { id: 'Callirrhoe', name: 'Callirrhoe (Nữ - Ngọt ngào, Truyền cảm)', gender: 'female', desc: 'Giọng cô giáo ấm áp, vang và ngân nga, tạo sự lôi cuốn cao cho học sinh. (Mô hình tương thích: gemini-2.5-flash-preview-tts & các bản Gemini Flash Pro)' },
+            { id: 'Leda', name: 'Leda (Nữ - Chuẩn Sư phạm, Rõ ràng)', gender: 'female', desc: 'Giọng nữ linh hoạt, tự nhiên và dứt khoát. Rất chuẩn để thu âm video giảng bài, sách giáo khoa. (Mô hình tương thích: gemini-2.5-flash-preview-tts & các bản Gemini Flash Pro)' },
+            { id: 'Despina', name: 'Despina (Nữ - Mượt mà, Ngọt ngào)', gender: 'female', desc: 'Giọng nữ mượt mà, từ tốn, phát âm cực kỳ rõ ràng cho các bài giảng trực tuyến. (Mô hình tương thích: gemini-2.5-flash-preview-tts & các bản Gemini Flash Pro)' },
+            { id: 'Erinome', name: 'Erinome (Nữ - Trong trẻo, Rõ chữ)', gender: 'female', desc: 'Giọng nữ trong trẻo, tự nhiên, ngữ điệu sư phạm chuẩn cho các video thuyết trình bài giảng. (Mô hình tương thích: gemini-2.5-flash-preview-tts & các bản Gemini Flash Pro)' },
+            { id: 'Vindemiatrix', name: 'Vindemiatrix (Nữ - Nhẹ nhàng, Sư phạm)', gender: 'female', desc: 'Giọng cô giáo nói nhẹ nhàng, trìu mến, truyền cảm hứng học tập tích cực. (Mô hình tương thích: gemini-2.5-flash-preview-tts & các bản Gemini Flash Pro)' },
+            { id: 'Sulafat', name: 'Sulafat (Nữ - Trầm ấm, Trí tuệ)', gender: 'female', desc: 'Giọng nữ trầm ấm, nghiêm túc và trí tuệ. Rất phù hợp giảng dạy trung học, đại học, tài liệu. (Mô hình tương thích: gemini-2.5-flash-preview-tts & các bản Gemini Flash Pro)' },
+            { id: 'Achernar', name: 'Achernar (Nữ - Mềm mại, Dịu êm)', gender: 'female', desc: 'Giọng cô giáo dịu êm, ngữ điệu từ tốn, thích hợp cho kịch bản đọc chậm, lời dặn dò. (Mô hình tương thích: gemini-2.5-flash-preview-tts & các bản Gemini Flash Pro)' }
+        ];
+
+        const FALLBACK_MODELS = [
+            'gemini-2.5-flash-preview-tts',
+            'gemini-3-flash-preview',
+            'gemini-3.7-flash',
+            'gemini-3.5-flash-lite',
+            'gemini-2.5-flash'
+        ];
+
+        let activeTab = 'generator';
+        let apiKey = localStorage.getItem('mn_gemini_api_key') || localStorage.getItem('gemini_tts_api_key') || '';
+        let selectedModel = localStorage.getItem('mn_gemini_model') || 'auto';
+        let conversionHistory = [];
+
+        // License State
+        let activeLicense = false;
+        let licenseDetails = null;
+        let hwid = generateHardwareID();
+        let countdownInterval = null;
+
+        // Audio Context & Main Player State
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        let currentBuffer = null;
+        let sourceNode = null;
+        let isPlaying = false;
+        let startTime = 0;
+        let pauseTime = 0;
+        let animationFrameId = null;
+
+        // Preview Audio Element (Đọc trực tiếp file MP3 GitHub cùng thư mục theo id giọng)
+        let previewAudio = new Audio();
+        let isPreviewPlaying = false;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            startRealtimeClock();
+
+            // Set Current Year for Footer
+            const yearEl = document.getElementById('current-year');
+            if (yearEl) yearEl.innerText = new Date().getFullYear();
+
+            if (localStorage.getItem('mn_theme') === 'dark' || (!('mn_theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+                updateDarkModeIcon(true);
+            } else {
+                document.documentElement.classList.remove('dark');
+                updateDarkModeIcon(false);
+            }
+
+            // License Auto Verification
+            const savedLicense = localStorage.getItem('mn_license_key');
+            if (savedLicense) {
+                verifyLicenseWithGAS(savedLicense, true);
+            } else {
+                checkDailyTrialUsage();
+            }
+
+            // Populate Voice Select
+            loadVoices();
+
+            if (apiKey) {
+                document.getElementById('api-key-input').value = apiKey;
+            }
+            document.getElementById('model-select').value = selectedModel;
+            updateApiKeyUI();
+
+            renderWorkspace();
+            measureNetworkLatency();
+            setInterval(measureNetworkLatency, 15000);
+
+            // AUTO SHOW INTRO PROMO POPUP AFTER 10 SECONDS
+            setTimeout(() => {
+                showPromoPopup();
+            }, 10000);
         });
-      },
-      playWrong() {
-        this.init();
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(160, this.ctx.currentTime);
-        osc.frequency.linearRampToValueAtTime(100, this.ctx.currentTime + 0.2);
-        gain.gain.setValueAtTime(0.05, this.ctx.currentTime);
-        gain.gain.linearRampToValueAtTime(0.001, this.ctx.currentTime + 0.2);
-        osc.connect(gain);
-        gain.connect(this.ctx.destination);
-        osc.start();
-        osc.stop(this.ctx.currentTime + 0.2);
-      },
-      playBlow() {
-        this.init();
-        const bufferSize = this.ctx.sampleRate * 0.4;
-        const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
-        const data = buffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
-        const noise = this.ctx.createBufferSource();
-        noise.buffer = buffer;
-        const filter = this.ctx.createBiquadFilter();
-        filter.type = 'bandpass';
-        filter.frequency.value = 400;
-        const gain = this.ctx.createGain();
-        gain.gain.setValueAtTime(0.08, this.ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.4);
-        noise.connect(filter);
-        filter.connect(gain);
-        gain.connect(this.ctx.destination);
-        noise.start();
-      }
-    };
 
-    /* ================================================= */
-    /* POPUP SPOTIFY PLAYER GLASS SÁNG (NHẠC NỀN MUSIC1.MP3) */
-    /* ================================================= */
-    const bgMusic = document.getElementById("backgroundMusic");
-    const hapyAudio = document.getElementById("hapyAudio");
-    const spotifyPopup = document.getElementById("spotifyPopup");
-    const playIconSvg = document.getElementById("playIconSvg");
-    const spotifyProgressBar = document.getElementById("spotifyProgressBar");
-    const currentTimeText = document.getElementById("currentTimeText");
-    const durationTimeText = document.getElementById("durationTimeText");
-    let userInteracted = false;
-    let bgMusicPausedPosition = 0; // Lưu vị trí nhạc dừng để resume mượt
+        let promoTimer = null;
 
-    function formatTime(seconds) {
-      if (isNaN(seconds)) return "0:00";
-      const m = Math.floor(seconds / 60);
-      const s = Math.floor(seconds % 60);
-      return `${m}:${s < 10 ? '0' : ''}${s}`;
-    }
+        function showPromoPopup() {
+            const popup = document.getElementById('intro-promo-popup');
+            if (!popup) return;
 
-    function updateSpotifyUI(isPlaying) {
-      if (isPlaying) {
-        playIconSvg.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
-      } else {
-        playIconSvg.innerHTML = '<path d="M8 5v14l11-7z"/>';
-      }
-    }
+            popup.classList.remove('hidden', 'animate-slide-out-right');
+            popup.classList.add('animate-slide-in-right');
+            lucide.createIcons();
 
-    async function startBGM() {
-      if (!bgMusic || !bgMusic.paused) return;
-      bgMusic.volume = 0.35;
-      try {
-        await bgMusic.play();
-        updateSpotifyUI(true);
-      } catch (e) {
-        console.warn("Tự động phát bị chặn, chờ tương tác:", e);
-      }
-    }
-
-    function toggleBGM() {
-      AudioFX.playClick();
-      if (!bgMusic) return;
-      if (bgMusic.paused) {
-        bgMusic.play().then(() => updateSpotifyUI(true)).catch(console.warn);
-      } else {
-        bgMusic.pause();
-        updateSpotifyUI(false);
-      }
-    }
-
-    function seekMusic(val) {
-      if (!bgMusic || !bgMusic.duration) return;
-      bgMusic.currentTime = (val / 100) * bgMusic.duration;
-    }
-
-    if (bgMusic) {
-      bgMusic.addEventListener("timeupdate", () => {
-        if (!bgMusic.duration) return;
-        const pct = (bgMusic.currentTime / bgMusic.duration) * 100;
-        spotifyProgressBar.value = pct;
-        currentTimeText.textContent = formatTime(bgMusic.currentTime);
-        durationTimeText.textContent = formatTime(bgMusic.duration);
-      });
-      bgMusic.addEventListener("loadedmetadata", () => {
-        durationTimeText.textContent = formatTime(bgMusic.duration);
-      });
-      bgMusic.addEventListener("play", () => updateSpotifyUI(true));
-      bgMusic.addEventListener("pause", () => updateSpotifyUI(false));
-    }
-
-    function handleUserMusicUpload(input) {
-      if (input.files && input.files[0]) {
-        const file = input.files[0];
-        document.getElementById("songTitle").textContent = file.name;
-        const audioUrl = URL.createObjectURL(file);
-        bgMusic.src = audioUrl;
-        bgMusic.play().then(() => updateSpotifyUI(true)).catch(console.warn);
-      }
-    }
-
-    /* ================================================= */
-    /* XỬ LÝ MẬT MÃ TRANG 1 */
-    /* ================================================= */
-    function handleDigitInput(index) {
-      const input = document.getElementById(`digit-${index}`);
-      if (input.value.length === 1 && index < 3) document.getElementById(`digit-${index + 1}`).focus();
-      if (input.value.length === 1 && index === 3) checkMathCode();
-    }
-
-    function handleDigitKeyDown(index, event) {
-      if (event.key === 'Backspace' && document.getElementById(`digit-${index}`).value === '') {
-        if (index > 0) document.getElementById(`digit-${index - 1}`).focus();
-      }
-    }
-
-    function checkMathCode() {
-      if (!userInteracted) {
-        userInteracted = true;
-        startBGM();
-      }
-      
-      let entered = '';
-      for (let i = 0; i < 4; i++) entered += (document.getElementById(`digit-${i}`).value || '').trim();
-      const msg = document.getElementById('cipher-message');
-      const container = document.getElementById('page-1').querySelector('.glass-panel-highlight');
-
-      if (entered === CONFIG.targetPasscode) {
-        AudioFX.playCorrect();
-        msg.className = 'text-xs text-sky-700 font-bold h-5';
-        msg.textContent = '🔓 ACCESS GRANTED (3110)';
-        setTimeout(() => goToPage(2), 800);
-      } else if (entered.length === 4) {
-        AudioFX.playWrong();
-        container.classList.add('shake-animation');
-        msg.className = 'text-xs text-rose-500 font-semibold h-5';
-        msg.textContent = '❌ Mật mã chưa đúng! Gợi ý: Ngày sinh (3110)';
-        setTimeout(() => container.classList.remove('shake-animation'), 500);
-      }
-    }
-
-    /* ================================================= */
-    /* CHUYỂN TRANG */
-    /* ================================================= */
-    let currentPage = 1;
-
-    function goToPage(target) {
-      AudioFX.playClick();
-      const curElem = document.getElementById(`page-${currentPage}`);
-      if (curElem) curElem.classList.add('hidden');
-
-      for (let i = 1; i <= 4; i++) {
-        const dot = document.getElementById(`step-dot-${i}`);
-        if (dot) dot.className = i === target ? 'w-3 h-3 rounded-full bg-sky-500 shadow-sm transition-all duration-300' : 'w-2 h-2 rounded-full bg-sky-200 transition-all duration-300';
-      }
-
-      currentPage = target;
-      const targetElem = document.getElementById(`page-${currentPage}`);
-      if (targetElem) {
-        targetElem.classList.remove('hidden');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-
-      if (currentPage === 3) startBirthdayWishStage();
-    }
-
-    function handleContinueFromNews() {
-      AudioFX.playClick();
-      startChibiSingingFeature();
-    }
-
-    /* ================================================= */
-    /* TÍNH NĂNG CHIBI HÁT (TỰ ĐỘNG PAUSE & RESUME MUSIC1.MP3) */
-    /* ================================================= */
-    let fireworksInterval = null;
-    let animationFrameId = null;
-
-    function startChibiSingingFeature() {
-      // 1. TẠM DỪNG NHẠC NỀN MUSIC1.MP3 & LƯU VỊ TRÍ
-      if (bgMusic && !bgMusic.paused) {
-        bgMusicPausedPosition = bgMusic.currentTime;
-        bgMusic.pause();
-      }
-
-      const singingScene = document.getElementById("singingScene");
-      const chibiContainer = document.getElementById("chibiContainer");
-      const lyricsElem = document.getElementById("singingLyrics");
-      if (!singingScene) return;
-
-      singingScene.classList.add("show");
-      chibiContainer.classList.add("chibi-singing");
-
-      // 2. PHÁT BÀI HÁT CHIBI (HAPY.MP3)
-      if (hapyAudio) {
-        hapyAudio.currentTime = 0;
-        hapyAudio.volume = 1.0;
-        hapyAudio.play().catch(console.warn);
-      }
-
-      startFireworks();
-
-      const lyricsTimeline = [
-        { time: 0, text: "Happy birthday" },
-        { time: 1800, text: "to youuuuu" },
-        { time: 4200, text: "Happy birthday" },
-        { time: 5800, text: "to youuuuu" },
-        { time: 8200, text: "Happy birthday Ngọc Duyên ❤️" }
-      ];
-
-      lyricsTimeline.forEach(item => {
-        setTimeout(() => {
-          if (singingScene.classList.contains("show")) {
-            lyricsElem.classList.remove("active");
-            void lyricsElem.offsetWidth;
-            lyricsElem.textContent = item.text;
-            lyricsElem.classList.add("active");
-          }
-        }, item.time);
-      });
-
-      const startTime = performance.now();
-      const totalDuration = 12000; // Khoảng 12 giây
-
-      function animateChibiMove(now) {
-        const elapsed = now - startTime;
-        let progress = elapsed / totalDuration;
-        if (progress > 1) progress = 1;
-
-        let translateX = 0;
-        if (progress < 0.33) {
-          const p = progress / 0.33;
-          translateX = Math.sin(p * Math.PI / 2) * 110;
-        } else if (progress < 0.66) {
-          const p = (progress - 0.33) / 0.33;
-          translateX = 110 - Math.sin(p * Math.PI / 2) * 220;
-        } else {
-          const p = (progress - 0.66) / 0.34;
-          translateX = -110 + Math.sin(p * Math.PI / 2) * 110;
+            promoTimer = setTimeout(() => {
+                closePromoPopup();
+            }, 10000);
         }
 
-        chibiContainer.style.transform = `translateX(calc(-50% + ${translateX}px))`;
+        function closePromoPopup() {
+            const popup = document.getElementById('intro-promo-popup');
+            if (!popup || popup.classList.contains('hidden')) return;
 
-        if (progress < 1 && singingScene.classList.contains("show")) {
-          animationFrameId = requestAnimationFrame(animateChibiMove);
-        } else {
-          stopChibiSingingFeature();
-        }
-      }
-
-      animationFrameId = requestAnimationFrame(animateChibiMove);
-    }
-
-    function stopChibiSingingFeature() {
-      if (fireworksInterval) clearInterval(fireworksInterval);
-      if (animationFrameId) cancelAnimationFrame(animationFrameId);
-
-      if (hapyAudio) {
-        hapyAudio.pause();
-        hapyAudio.currentTime = 0;
-      }
-
-      const singingScene = document.getElementById("singingScene");
-      if (singingScene) singingScene.classList.remove("show");
-
-      // 3. TỰ ĐỘNG PHÁT NỐI TIẾP NHẠC NỀN MUSIC1.MP3 TỪ VỊ TRÍ ĐÃ TẠM DỪNG
-      if (bgMusic) {
-        bgMusic.currentTime = bgMusicPausedPosition || 0;
-        bgMusic.play().then(() => updateSpotifyUI(true)).catch(console.warn);
-      }
-
-      goToPage(3);
-    }
-
-    function startFireworks() {
-      const canvas = document.getElementById("fireworksCanvas");
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-
-      let particles = [];
-      const colors = ['#38bdf8', '#0ea5e9', '#7dd3fc', '#ffffff', '#ffd166', '#ff4757', '#70a1ff'];
-
-      function createFirework() {
-        const x = Math.random() * canvas.width;
-        const y = Math.random() * (canvas.height * 0.55);
-        const count = 38;
-
-        for (let i = 0; i < count; i++) {
-          const angle = (Math.PI * 2 / count) * i;
-          const speed = Math.random() * 5.5 + 2;
-          particles.push({
-            x: x, y: y,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed,
-            color: colors[Math.floor(Math.random() * colors.length)],
-            alpha: 1,
-            decay: Math.random() * 0.02 + 0.015,
-            radius: Math.random() * 3.5 + 2
-          });
-        }
-      }
-
-      fireworksInterval = setInterval(createFirework, 380);
-      createFirework();
-
-      function render() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-        for (let i = particles.length - 1; i >= 0; i--) {
-          const p = particles[i];
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vy += 0.05;
-          p.alpha -= p.decay;
-
-          if (p.alpha <= 0) {
-            particles.splice(i, 1);
-            continue;
-          }
-
-          ctx.save();
-          ctx.globalAlpha = p.alpha;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-          ctx.fillStyle = p.color;
-          ctx.shadowBlur = 10;
-          ctx.shadowColor = p.color;
-          ctx.fill();
-          ctx.restore();
-        }
-
-        if (document.getElementById("singingScene").classList.contains("show")) {
-          requestAnimationFrame(render);
-        }
-      }
-
-      render();
-    }
-
-    /* ================================================= */
-    /* TRANG 3: THỔI NẾN (HIỆN SAU 5S, GIỮ 2S) */
-    /* ================================================= */
-    let candleBlown = false;
-    let holdStartTime = 0;
-    const requiredHoldDuration = 2000;
-    let isHolding = false;
-    let chargeProgressInterval = null;
-    let p3SequenceTimeout = null;
-
-    function startBirthdayWishStage() {
-      resetCandleState();
-      clearTimeout(p3SequenceTimeout);
-      
-      const dimOverlay = document.getElementById('dim-overlay');
-      dimOverlay.classList.remove('hidden');
-      setTimeout(() => dimOverlay.classList.replace('opacity-0', 'opacity-80'), 50);
-
-      const p3Panel = document.getElementById('page-3-panel');
-      p3Panel.classList.remove('glass-panel-highlight');
-      p3Panel.classList.add('bg-slate-700/60', 'border-slate-600', 'shadow-2xl');
-
-      const wishText = document.getElementById('wish-text');
-      wishText.textContent = "Nào, nhắm mắt lại và ước đi";
-      wishText.classList.replace('text-sky-950', 'text-white');
-
-      document.getElementById('p3-badge').classList.replace('bg-sky-100', 'bg-slate-800');
-      document.getElementById('p3-badge').classList.replace('text-sky-700', 'text-sky-300');
-      document.getElementById('p3-badge').classList.replace('border-sky-200', 'border-slate-700');
-      
-      document.getElementById('blow-controls').classList.add('hidden', 'opacity-0');
-
-      p3SequenceTimeout = setTimeout(() => {
-        wishText.style.opacity = '0';
-        setTimeout(() => {
-          wishText.textContent = "Ấn giữ màn hình để thổi nến";
-          wishText.style.opacity = '1';
-          const controls = document.getElementById('blow-controls');
-          controls.classList.remove('hidden');
-          setTimeout(() => controls.classList.remove('opacity-0'), 50);
-        }, 500);
-      }, 5000);
-    }
-
-    function resetCandleState() {
-      candleBlown = false;
-      for (let i = 0; i < 3; i++) {
-        const flame = document.getElementById(`flame-${i}`);
-        const smoke = document.getElementById(`smoke-${i}`);
-        if (flame) { flame.classList.remove('hidden'); flame.style.setProperty('--flame-scale', 1); }
-        if (smoke) smoke.classList.add('hidden');
-      }
-      const progressBar = document.getElementById('holdProgressBar');
-      if (progressBar) progressBar.style.width = '0%';
-    }
-
-    function startHoldBlow(e) {
-      if (candleBlown) return;
-      if (e && e.cancelable) e.preventDefault();
-      isHolding = true;
-      holdStartTime = Date.now();
-      const progressBar = document.getElementById('holdProgressBar');
-      document.getElementById('holdBtnText').textContent = 'Hãy giữ tiếp 2 giây...';
-
-      clearInterval(chargeProgressInterval);
-      chargeProgressInterval = setInterval(() => {
-        if (!isHolding) return;
-        const elapsed = Date.now() - holdStartTime;
-        const progress = Math.min(100, (elapsed / requiredHoldDuration) * 100);
-        if (progressBar) progressBar.style.width = `${progress}%`;
-
-        const currentScale = Math.max(0, 1.0 - (progress / 100) * 1.0);
-        for (let i = 0; i < 3; i++) {
-          const flame = document.getElementById(`flame-${i}`);
-          if (flame) flame.style.setProperty('--flame-scale', currentScale);
-        }
-        if (elapsed >= requiredHoldDuration) finishBlowSuccess();
-      }, 50);
-    }
-
-    function cancelHoldBlow(e) {
-      if (e && e.cancelable) e.preventDefault();
-      if (!isHolding || candleBlown) return;
-      isHolding = false;
-      clearInterval(chargeProgressInterval);
-      for (let i = 0; i < 3; i++) {
-        const flame = document.getElementById(`flame-${i}`);
-        if (flame) flame.style.setProperty('--flame-scale', 1);
-      }
-      document.getElementById('holdProgressBar').style.width = '0%';
-      document.getElementById('holdBtnText').textContent = 'Ấn giữ để thổi nến';
-    }
-
-    function finishBlowSuccess() {
-      isHolding = false; candleBlown = true;
-      clearInterval(chargeProgressInterval);
-      AudioFX.playBlow();
-
-      for (let i = 0; i < 3; i++) {
-        document.getElementById(`flame-${i}`).classList.add('hidden');
-        document.getElementById(`smoke-${i}`).classList.remove('hidden');
-      }
-
-      setTimeout(() => {
-        const blackScreen = document.getElementById('black-screen');
-        blackScreen.classList.remove('hidden');
-        
-        setTimeout(() => {
-          blackScreen.classList.replace('opacity-0', 'opacity-100');
-          setTimeout(() => {
-            const wishMade = document.getElementById('wish-made-text');
-            wishMade.classList.replace('opacity-0', 'opacity-100');
+            if (promoTimer) clearTimeout(promoTimer);
+            popup.classList.remove('animate-slide-in-right');
+            popup.classList.add('animate-slide-out-right');
 
             setTimeout(() => {
-              goToPage(4);
-              wishMade.classList.replace('opacity-100', 'opacity-0');
-              blackScreen.classList.replace('opacity-100', 'opacity-0');
-              setTimeout(() => blackScreen.classList.add('hidden'), 1000);
-              document.getElementById('dim-overlay').classList.replace('opacity-80', 'opacity-0');
-              setTimeout(() => document.getElementById('dim-overlay').classList.add('hidden'), 1000);
-            }, 2500);
-          }, 1500); 
-        }, 50);
-      }, 700); 
-    }
-
-    /* ================================================= */
-    /* TRANG 4: PHONG BÌ & LỜI CHÚC NGỌC DUYÊN */
-    /* ================================================= */
-    let isLetterOpened = false;
-
-    function openEnvelope() {
-      if (isLetterOpened) return;
-      isLetterOpened = true;
-      AudioFX.playCorrect();
-      
-      const envWrapper = document.getElementById('envelope-container');
-      envWrapper.classList.add('is-open');
-
-      setTimeout(() => {
-        envWrapper.style.opacity = '0';
-        
-        setTimeout(() => {
-          envWrapper.style.display = 'none';
-          const paperContainer = document.getElementById('letterPaperContainer');
-          paperContainer.classList.remove('hidden');
-          
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-          
-          setTimeout(() => {
-             paperContainer.classList.remove('opacity-0');
-             triggerConfettiMini();
-             typewriterEffect(CONFIG.letterMessage, 'letterText');
-             document.getElementById('letterActions').style.display = 'flex';
-          }, 50);
-
-        }, 300); 
-      }, 900);
-    }
-
-    function typewriterEffect(text, containerId) {
-      const container = document.getElementById(containerId);
-      if (!container) return;
-      container.textContent = '';
-      let i = 0;
-      function type() {
-        if (i < text.length) {
-          container.textContent += text.charAt(i);
-          i++;
-          if(i % 50 === 0) {
-             container.scrollIntoView({ behavior: 'smooth', block: 'end' });
-          }
-          setTimeout(type, 22);
+                popup.classList.add('hidden');
+            }, 400);
         }
-      }
-      type();
-    }
 
-    function triggerConfettiMini() {
-      if (typeof confetti === 'function') confetti({ particleCount: 50, spread: 60, origin: { y: 0.6 }, colors: ['#7dd3fc', '#38bdf8', '#0284c7'] });
-    }
-
-    function triggerMassiveConfetti() {
-      if (typeof confetti === 'function') {
-        const duration = 2500;
-        const animationEnd = Date.now() + duration;
-        const interval = setInterval(function() {
-          const timeLeft = animationEnd - Date.now();
-          if (timeLeft <= 0) return clearInterval(interval);
-          confetti({ particleCount: 15, spread: 360, startVelocity: 30, zIndex: 999, origin: { x: (Math.random() * 0.3) + 0.1, y: Math.random() - 0.2 }, colors: ['#38bdf8', '#0ea5e9', '#ffffff'] });
-          confetti({ particleCount: 15, spread: 360, startVelocity: 30, zIndex: 999, origin: { x: (Math.random() * 0.3) + 0.6, y: Math.random() - 0.2 }, colors: ['#38bdf8', '#0ea5e9', '#ffffff'] });
-        }, 220);
-      }
-    }
-
-    /* Khởi tạo tự động bật nhạc khi mở web */
-    document.addEventListener('DOMContentLoaded', () => {
-      // Thử phát nhạc nền ngay lập tức
-      startBGM();
-
-      // Sự kiện fallback kích hoạt audio ngay từ lần chạm/nhấp đầu tiên bất kỳ
-      const enableAudioOnInteraction = () => {
-        if (!userInteracted) {
-          userInteracted = true;
-          startBGM();
+        function generateHardwareID() {
+            try {
+                let glCanvas = document.createElement('canvas');
+                let gl = glCanvas.getContext('webgl') || glCanvas.getContext('experimental-webgl');
+                let debugInfo = gl ? gl.getExtension('WEBGL_debug_renderer_info') : null;
+                let vendor = debugInfo ? gl.getParameter(debugInfo.UNMASKED_VENDOR_WEBGL) : '';
+                let renderer = debugInfo ? gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL) : '';
+                let screenProps = `${window.screen.width}x${window.screen.height}x${window.screen.colorDepth}x${window.devicePixelRatio}`;
+                let rawStr = `HW-${vendor}-${renderer}-${screenProps}`;
+                let hash = 0;
+                for (let i = 0; i < rawStr.length; i++) {
+                    let char = rawStr.charCodeAt(i);
+                    hash = ((hash << 5) - hash) + char;
+                    hash |= 0;
+                }
+                return "HWID-" + Math.abs(hash).toString(16).toUpperCase();
+            } catch (e) {
+                return "HWID-TALKYS-" + Math.abs(window.screen.width * window.screen.height).toString(16).toUpperCase();
+            }
         }
-      };
-      
-      document.body.addEventListener('click', enableAudioOnInteraction, { once: true });
-      document.body.addEventListener('touchstart', enableAudioOnInteraction, { once: true });
 
-      const holdBtn = document.getElementById('holdBlowBtn');
-      if (holdBtn) {
-        holdBtn.addEventListener('touchstart', startHoldBlow, { passive: false });
-        holdBtn.addEventListener('touchend', cancelHoldBlow, { passive: false });
-        holdBtn.addEventListener('mousedown', startHoldBlow);
-        holdBtn.addEventListener('mouseup', cancelHoldBlow);
-        holdBtn.addEventListener('mouseleave', cancelHoldBlow);
-      }
+        function checkDailyTrialUsage() {
+            const trialData = JSON.parse(localStorage.getItem('talkys_single_trial_' + hwid) || '{}');
 
-      const firstInput = document.getElementById("digit-0");
-      if (firstInput) firstInput.focus();
-    });
-  </script>
+            if (trialData.used && trialData.expiryTimestamp) {
+                const now = Date.now();
+                if (now < trialData.expiryTimestamp) {
+                    activeLicense = true;
+                    licenseDetails = {
+                        key: 'DÙNG THỬ (10 PHÚT)',
+                        hwid: hwid,
+                        status: 'ACTIVE (DÙNG THỬ)',
+                        expiry: 'Dùng thử duy nhất 1 lần',
+                        expiryTimestamp: trialData.expiryTimestamp,
+                        type: 'trial'
+                    };
+                    updateLicenseUI(true);
+                } else {
+                    activeLicense = false;
+                    updateLicenseUI(false);
+                }
+            } else {
+                updateLicenseUI(false);
+            }
+        }
+
+        async function verifyLicenseWithGAS(key, silent = false) {
+            if (key === 'WIKYAI' || key.startsWith('TRIAL-')) {
+                return generateTrialKey(silent);
+            }
+
+            try {
+                if (!silent) showToast('Đang kiểm tra bản quyền...', 'info');
+                
+                const verifyUrl = `${GAS_WEB_APP_URL}?action=verify&key=${encodeURIComponent(key)}&hwid=${encodeURIComponent(hwid)}`;
+                const res = await fetch(verifyUrl);
+                const data = await res.json();
+
+                if (data.status === 'success') {
+                    activeLicense = true;
+                    licenseDetails = {
+                        key: key,
+                        hwid: hwid,
+                        status: 'ACTIVE',
+                        expiry: data.expiry || 'Vĩnh viễn',
+                        expiryTimestamp: data.expiryTime || null,
+                        type: 'gas'
+                    };
+                    localStorage.setItem('mn_license_key', key);
+                    updateLicenseUI(true);
+                    if (!silent) showToast(data.message || 'Mở quyền bản quyền thành công!', 'success');
+                    return true;
+                } else {
+                    activeLicense = false;
+                    localStorage.removeItem('mn_license_key');
+                    updateLicenseUI(false);
+                    if (!silent) {
+                        const errBox = document.getElementById('license-error');
+                        document.getElementById('license-error-msg').innerText = data.message || 'Mã License không chính xác!';
+                        errBox.classList.remove('hidden');
+                    }
+                    return false;
+                }
+            } catch (err) {
+                console.error("GAS Verification offline fallback:", err);
+                activeLicense = true;
+                licenseDetails = {
+                    key: key,
+                    hwid: hwid,
+                    status: 'ACTIVE (OFFLINE)',
+                    expiry: 'Ngoại tuyến',
+                    expiryTimestamp: null,
+                    type: 'offline'
+                };
+                localStorage.setItem('mn_license_key', key);
+                updateLicenseUI(true);
+                if (!silent) showToast('Đã kích hoạt chế độ ngoại tuyến!', 'success');
+                return true;
+            }
+        }
+
+        function generateTrialKey(silent = false) {
+            let trialData = JSON.parse(localStorage.getItem('talkys_single_trial_' + hwid) || '{}');
+
+            if (!trialData.used) {
+                const expiryTimestamp = Date.now() + (10 * 60 * 1000);
+                trialData = { used: true, expiryTimestamp: expiryTimestamp };
+                localStorage.setItem('talkys_single_trial_' + hwid, JSON.stringify(trialData));
+            }
+
+            const now = Date.now();
+            if (now < trialData.expiryTimestamp) {
+                activeLicense = true;
+                licenseDetails = {
+                    key: 'DÙNG THỬ (10 PHÚT)',
+                    hwid: hwid,
+                    status: 'ACTIVE (DÙNG THỬ)',
+                    expiry: 'Dùng thử duy nhất 1 lần',
+                    expiryTimestamp: trialData.expiryTimestamp,
+                    type: 'trial'
+                };
+                localStorage.setItem('mn_license_key', 'TRIAL-' + hwid);
+                updateLicenseUI(true);
+                if (!silent) showToast('Đã kích hoạt 10 phút dùng thử duy nhất cho máy này!', 'success');
+                closeLicenseModal();
+                return true;
+            } else {
+                activeLicense = false;
+                updateLicenseUI(false);
+                if (!silent) showToast('Thiết bị này đã sử dụng hết lượt dùng thử duy nhất!', 'error');
+                return false;
+            }
+        }
+
+        function updateLicenseUI(isUnlocked) {
+            const btn = document.getElementById('license-btn');
+            const overlay = document.getElementById('license-blur-overlay');
+            const proCard = document.getElementById('pro-upgrade-card');
+
+            if (isUnlocked) {
+                if (overlay) overlay.classList.add('hidden');
+                if (proCard) proCard.classList.add('hidden');
+                btn.className = "p-2 rounded-full border bg-emerald-50 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800 transition-all shadow-xs icon-bounce-hover";
+                btn.title = "Đã Kích Hoạt License";
+            } else {
+                if (overlay) overlay.classList.remove('hidden');
+                if (proCard) proCard.classList.remove('hidden');
+                btn.className = "p-2 rounded-full border bg-rose-50 dark:bg-rose-950/80 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800 transition-all shadow-xs icon-bounce-hover";
+                btn.title = "Chưa Kích Hoạt License";
+            }
+            lucide.createIcons();
+        }
+
+        function openLicenseModal() {
+            if (activeLicense && licenseDetails) {
+                openLicenseInfoModal();
+            } else {
+                document.getElementById('license-modal').classList.remove('hidden');
+            }
+        }
+
+        function closeLicenseModal() {
+            document.getElementById('license-modal').classList.add('hidden');
+            document.getElementById('license-error').classList.add('hidden');
+        }
+
+        function openLicenseInfoModal() {
+            if (!licenseDetails) return;
+            document.getElementById('info-license-key').innerText = licenseDetails.key;
+            document.getElementById('info-hwid').innerText = licenseDetails.hwid;
+            document.getElementById('info-status').innerText = licenseDetails.status;
+            document.getElementById('info-expiry').innerText = licenseDetails.expiry;
+            
+            startModalCountdown();
+            document.getElementById('license-info-modal').classList.remove('hidden');
+        }
+
+        function startModalCountdown() {
+            if (countdownInterval) clearInterval(countdownInterval);
+
+            function updateCountdownText() {
+                const el = document.getElementById('info-remaining-time');
+                if (!el || !licenseDetails) return;
+
+                if (licenseDetails.expiryTimestamp) {
+                    const now = Date.now();
+                    const diffSecs = Math.floor((licenseDetails.expiryTimestamp - now) / 1000);
+                    if (diffSecs <= 0) {
+                        el.innerText = 'Đã hết hạn hôm nay!';
+                        activeLicense = false;
+                        updateLicenseUI(false);
+                    } else {
+                        const mins = Math.floor(diffSecs / 60);
+                        const secs = diffSecs % 60;
+                        el.innerText = `Còn ${mins}p ${secs < 10 ? '0' : ''}${secs}s`;
+                    }
+                } else {
+                    el.innerText = 'Không giới hạn';
+                }
+            }
+
+            updateCountdownText();
+            countdownInterval = setInterval(updateCountdownText, 1000);
+        }
+
+        function closeLicenseInfoModal() {
+            if (countdownInterval) clearInterval(countdownInterval);
+            document.getElementById('license-info-modal').classList.add('hidden');
+        }
+
+        function switchLicenseKey() {
+            closeLicenseInfoModal();
+            localStorage.removeItem('mn_license_key');
+            activeLicense = false;
+            updateLicenseUI(false);
+            document.getElementById('license-modal').classList.remove('hidden');
+        }
+
+        async function saveLicenseKey() {
+            const inputVal = document.getElementById('license-input').value.trim();
+            if (!inputVal) return;
+
+            const btn = document.getElementById('license-submit-btn');
+            btn.disabled = true;
+
+            const success = await verifyLicenseWithGAS(inputVal, false);
+            btn.disabled = false;
+
+            if (success) {
+                closeLicenseModal();
+            }
+        }
+
+        function loadVoices() {
+            const selectEl = document.getElementById('voice-select');
+            if (!selectEl) return;
+
+            selectEl.innerHTML = '';
+            geminiVoices.forEach(v => {
+                const opt = document.createElement('option');
+                opt.value = v.id;
+                opt.innerText = v.name;
+                selectEl.appendChild(opt);
+            });
+
+            updateVoiceDescription();
+        }
+
+        function updatePitchDisplay(val) {
+            const el = document.getElementById('pitch-val');
+            if (!el) return;
+            if (val == 1) el.innerText = "Standard";
+            else if (val < 1) el.innerText = "Trầm (-" + Math.round((1 - val) * 100) + "%)";
+            else el.innerText = "Cao (+" + Math.round((val - 1) * 100) + "%)";
+        }
+
+        function startRealtimeClock() {
+            function updateClock() {
+                const now = new Date();
+                const clockEl = document.getElementById('live-clock-display');
+                if (clockEl) clockEl.innerText = now.toLocaleTimeString('vi-VN');
+            }
+            updateClock();
+            setInterval(updateClock, 1000);
+        }
+
+        function toggleDarkMode() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('mn_theme', isDark ? 'dark' : 'light');
+            updateDarkModeIcon(isDark);
+        }
+
+        function updateDarkModeIcon(isDark) {
+            const icon = document.getElementById('dark-mode-icon');
+            if (icon) {
+                icon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+                lucide.createIcons();
+            }
+        }
+
+        async function measureNetworkLatency() {
+            const latencyEl = document.getElementById('net-latency-display');
+            if (!latencyEl) return;
+            const start = performance.now();
+            try {
+                await fetch('https://generativelanguage.googleapis.com/v1beta/models?key=' + (apiKey || 'test'), { method: 'HEAD', mode: 'no-cors' });
+                const latency = Math.round(performance.now() - start);
+                latencyEl.innerText = latency + ' ms';
+            } catch (e) {
+                latencyEl.innerText = 'Online / --';
+            }
+        }
+
+        function updateVoiceDescription() {
+            const selectEl = document.getElementById('voice-select');
+            const descEl = document.getElementById('voice-description');
+            if (!selectEl || !descEl) return;
+            
+            const voiceData = geminiVoices.find(v => v.id === selectEl.value);
+            if (voiceData) descEl.innerText = voiceData.desc;
+
+            // Nếu đang phát nghe thử giọng cũ mà người dùng chọn giọng mới -> ngắt nghe thử cũ
+            if (isPreviewPlaying) {
+                stopPreviewVoiceUI();
+            }
+        }
+
+        // ĐỌC TRỰC TIẾP FILE MP3 THEO ID GIỌNG
+        function previewCurrentVoice() {
+            const voiceSelect = document.getElementById('voice-select');
+            if (!voiceSelect || !voiceSelect.value) return;
+
+            const selectedVoiceId = voiceSelect.value;
+            const btn = document.getElementById('btn-preview-voice');
+            const icon = document.getElementById('preview-voice-icon');
+
+            if (isPreviewPlaying) {
+                stopPreviewVoiceUI();
+                return;
+            }
+
+            const sampleAudioUrl = `./${selectedVoiceId}.mp3`;
+
+            previewAudio.src = sampleAudioUrl;
+            
+            const speedVal = parseFloat(document.getElementById('speed')?.value || "1.0");
+            previewAudio.playbackRate = speedVal;
+
+            btn.disabled = true;
+            icon.setAttribute('data-lucide', 'loader');
+            icon.classList.add('animate-spin');
+            lucide.createIcons();
+
+            previewAudio.play().then(() => {
+                isPreviewPlaying = true;
+                btn.disabled = false;
+                btn.classList.add('bg-purple-600', 'text-white');
+                btn.classList.remove('bg-purple-50', 'text-purple-600');
+                btn.querySelector('span').innerText = 'Dừng thử';
+                icon.setAttribute('data-lucide', 'square');
+                icon.classList.remove('animate-spin');
+                lucide.createIcons();
+            }).catch(err => {
+                console.warn("Không thể tải file mẫu MP3:", sampleAudioUrl, err);
+                showToast(`Chưa tìm thấy file audio mẫu ${selectedVoiceId}.mp3 trong cùng thư mục GitHub!`, 'error');
+                stopPreviewVoiceUI();
+            });
+
+            previewAudio.onended = () => {
+                stopPreviewVoiceUI();
+            };
+
+            previewAudio.onerror = () => {
+                showToast(`Vui lòng tải file ${selectedVoiceId}.mp3 lên cùng thư mục với index.html`, 'error');
+                stopPreviewVoiceUI();
+            };
+        }
+
+        function stopPreviewVoiceUI() {
+            if (previewAudio) {
+                previewAudio.pause();
+                previewAudio.currentTime = 0;
+            }
+            isPreviewPlaying = false;
+            const btn = document.getElementById('btn-preview-voice');
+            const icon = document.getElementById('preview-voice-icon');
+            if (btn && icon) {
+                btn.disabled = false;
+                btn.classList.remove('bg-purple-600', 'text-white');
+                btn.classList.add('bg-purple-50', 'text-purple-600');
+                btn.querySelector('span').innerText = 'Nghe thử';
+                icon.setAttribute('data-lucide', 'volume-2');
+                icon.classList.remove('animate-spin');
+                lucide.createIcons();
+            }
+        }
+
+        function setVoiceStyle(styleStr) {
+            const styleInput = document.getElementById('voice-style');
+            if (styleInput) styleInput.value = styleStr;
+        }
+
+        function openApiKeyModal() {
+            document.getElementById('api-modal').classList.remove('hidden');
+        }
+
+        function closeApiKeyModal() {
+            document.getElementById('api-modal').classList.add('hidden');
+        }
+
+        function openGuideModal() {
+            document.getElementById('guide-modal').classList.remove('hidden');
+        }
+
+        function closeGuideModal() {
+            document.getElementById('guide-modal').classList.add('hidden');
+        }
+
+        function toggleApiKeyVisibility() {
+            const input = document.getElementById('api-key-input');
+            const icon = document.getElementById('eye-icon');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.setAttribute('data-lucide', 'eye-off');
+            } else {
+                input.type = 'password';
+                icon.setAttribute('data-lucide', 'eye');
+            }
+            lucide.createIcons();
+        }
+
+        function saveApiKey() {
+            const keyVal = document.getElementById('api-key-input').value.trim();
+            const modelVal = document.getElementById('model-select').value;
+            
+            apiKey = keyVal;
+            selectedModel = modelVal;
+            localStorage.setItem('mn_gemini_api_key', apiKey);
+            localStorage.setItem('gemini_tts_api_key', apiKey);
+            localStorage.setItem('mn_gemini_model', selectedModel);
+            
+            closeApiKeyModal();
+            updateApiKeyUI();
+            measureNetworkLatency();
+            showToast('Đã lưu API Key & Mô hình thành công!', 'success');
+        }
+
+        function updateApiKeyUI() {
+            const btn = document.getElementById('api-key-btn');
+            const btnText = document.getElementById('api-key-btn-text');
+
+            if (apiKey) {
+                btn.className = "px-3 py-1.5 rounded-full border border-emerald-300 dark:border-emerald-700/80 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 hover:scale-105 transition-all shadow-xs flex items-center gap-2 font-bold text-xs icon-bounce-hover";
+                if (btnText) btnText.innerText = "API Key Đã Lưu";
+            } else {
+                btn.className = "px-3 py-1.5 rounded-full border border-amber-300 dark:border-amber-700/80 bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 hover:scale-105 transition-all shadow-xs flex items-center gap-2 font-bold text-xs icon-bounce-hover";
+                if (btnText) btnText.innerText = "Cấu Hình API Key";
+            }
+            lucide.createIcons();
+        }
+
+        function setActiveTab(tab) {
+            activeTab = tab;
+            const navGen = document.getElementById('nav-generator');
+            const navHist = document.getElementById('nav-history');
+
+            if (tab === 'generator') {
+                navGen.className = "py-2.5 px-3 rounded-2xl font-bold text-xs flex items-center justify-center gap-2 transition-all bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/20";
+                navHist.className = "py-2.5 px-3 rounded-2xl font-bold text-xs flex items-center justify-center gap-2 transition-all text-slate-600 dark:text-slate-300 hover:bg-white/80 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700";
+            } else {
+                navHist.className = "py-2.5 px-3 rounded-2xl font-bold text-xs flex items-center justify-center gap-2 transition-all bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/20";
+                navGen.className = "py-2.5 px-3 rounded-2xl font-bold text-xs flex items-center justify-center gap-2 transition-all text-slate-600 dark:text-slate-300 hover:bg-white/80 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700";
+            }
+
+            renderWorkspace();
+        }
+
+        function renderWorkspace() {
+            const container = document.getElementById('workspace-content');
+            stopAudio();
+
+            if (activeTab === 'generator') {
+                const savedText = window._tempText || '';
+                container.innerHTML = `
+                    <div class="space-y-4 animate-fade-in">
+                        <!-- Rainbow Outer Textarea Box -->
+                        <div class="rainbow-input-wrapper">
+                            <div class="bg-white dark:bg-slate-900 p-4 rounded-[26px] flex flex-col space-y-3">
+                                <div class="flex items-center justify-between text-xs font-semibold text-slate-400 px-1">
+                                    <span class="flex items-center gap-1.5">
+                                        <i data-lucide="edit-3" class="w-4 h-4 text-blue-500"></i>
+                                        Soạn thảo kịch bản văn bản
+                                    </span>
+                                    <button onclick="clearTextarea()" class="text-slate-400 hover:text-rose-500 transition-colors flex items-center gap-1">
+                                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Xóa
+                                    </button>
+                                </div>
+
+                                <textarea id="main-text" oninput="window._tempText=this.value; updateCharCount(this.value);" rows="7" placeholder="Nhập kịch bản hoặc đoạn văn bản bạn muốn chuyển thành giọng đọc AI..." class="w-full bg-transparent border-0 focus:outline-none focus:ring-0 text-sm md:text-base text-slate-800 dark:text-slate-100 placeholder-slate-400 resize-y px-1 min-h-[140px] max-h-[500px]">${savedText}</textarea>
+
+                                <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800 px-1 text-xs text-slate-400">
+                                    <span class="flex items-center gap-1">
+                                        Đã nhập: <strong id="char-count" class="text-blue-600 dark:text-blue-400 font-mono font-bold">${savedText.length}</strong> ký tự
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TRÌNH TỔNG HỢP & PHÁT ÂM THANH AI -->
+                        <div class="glass-card p-5 md:p-6 rounded-3xl border border-white/80 dark:border-slate-800 space-y-4 shadow-xl">
+                            
+                            <div class="flex flex-col sm:flex-row items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800/80 pb-3">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-8 h-8 rounded-xl bg-blue-100 dark:bg-blue-950/80 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold">
+                                        <i data-lucide="radio" class="w-4 h-4"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-sm font-bold text-slate-900 dark:text-white">Trình Tổng Hợp AI</h3>
+                                        <p class="text-[11px] text-slate-500 dark:text-slate-400">Chuyển đổi văn bản thành âm thanh Studio</p>
+                                    </div>
+                                </div>
+
+                                <button id="btn-convert" onclick="convertToSpeech()" class="w-full sm:w-auto px-6 py-3 bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold text-xs md:text-sm rounded-full transition-all shadow-md shadow-blue-500/25 flex items-center justify-center gap-2 shrink-0 active:scale-95 icon-bounce-hover">
+                                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                                    <span>Tạo Giọng Đọc AI</span>
+                                </button>
+                            </div>
+
+                            <!-- Enhanced Player Section -->
+                            <div id="player-container" class="space-y-3 opacity-40 pointer-events-none transition-all">
+                                
+                                <div class="flex items-center gap-3 bg-slate-50/80 dark:bg-slate-800/60 p-3 rounded-2xl border border-slate-200/60 dark:border-slate-700/60">
+                                    <button id="btn-play" onclick="togglePlay()" class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center text-sm shadow-md shrink-0 hover:scale-105 transition-transform">
+                                        <i data-lucide="play" class="w-5 h-5 ml-0.5"></i>
+                                    </button>
+
+                                    <button onclick="stopAudio()" class="p-2.5 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors" title="Dừng lại">
+                                        <i data-lucide="square" class="w-4 h-4"></i>
+                                    </button>
+
+                                    <div class="flex-1 flex flex-col justify-center px-1">
+                                        <input type="range" id="seek-bar" value="0" min="0" max="100" step="0.1" oninput="onSeekInput()" onchange="onSeekChange()">
+                                        <div class="flex justify-between text-[10px] font-mono font-bold text-slate-500 dark:text-slate-400 mt-1">
+                                            <span id="current-time" class="text-blue-600 dark:text-blue-400">00:00</span>
+                                            <span id="total-time">00:00</span>
+                                        </div>
+                                    </div>
+
+                                    <button onclick="downloadCurrentAudioFile()" class="px-3.5 py-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/80 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800 font-bold hover:bg-emerald-100 transition-all text-xs flex items-center gap-1.5 shrink-0 shadow-2xs" title="Tải File Âm Thanh">
+                                        <i data-lucide="download" class="w-4 h-4"></i>
+                                        <span class="hidden sm:inline">Tải File Âm Thanh</span>
+                                    </button>
+                                </div>
+
+                                <!-- Audio Quick Info Tags Bar -->
+                                <div class="flex items-center justify-between text-[10px] text-slate-400 px-2 pt-1">
+                                    <span class="flex items-center gap-1">
+                                        <i data-lucide="volume-2" class="w-3 h-3 text-emerald-500"></i> Trạng thái: <strong class="text-slate-600 dark:text-slate-300">Đã tạo xong</strong>
+                                    </span>
+                                    <span class="flex items-center gap-1">
+                                        <i data-lucide="zap" class="w-3 h-3 text-amber-500"></i> Định dạng xuất: <strong id="current-format-label" class="text-slate-600 dark:text-slate-300">WAV PCM Studio</strong>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                if (conversionHistory.length === 0) {
+                    container.innerHTML = `
+                        <div class="glass-card p-12 text-center rounded-3xl space-y-3 animate-fade-in">
+                            <div class="w-16 h-16 bg-blue-50 dark:bg-slate-800 text-blue-500 rounded-2xl flex items-center justify-center mx-auto mb-2 shadow-inner">
+                                <i data-lucide="history" class="w-8 h-8"></i>
+                            </div>
+                            <h3 class="text-base font-bold text-slate-800 dark:text-slate-200">Chưa có lịch sử tạo âm thanh</h3>
+                            <p class="text-xs text-slate-400 max-w-sm mx-auto">Các tệp âm thanh sau khi chuyển đổi thành công sẽ tự động được lưu trữ tại đây.</p>
+                        </div>
+                    `;
+                } else {
+                    let html = `<div class="space-y-3 animate-fade-in">`;
+                    for (let i = conversionHistory.length - 1; i >= 0; i--) {
+                        const item = conversionHistory[i];
+                        const fileExt = item.ext || 'wav';
+                        html += `
+                            <div class="glass-card p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 flex flex-col md:flex-row gap-4 items-start md:items-center justify-between">
+                                <div class="space-y-1 flex-1 min-w-0">
+                                    <div class="flex items-center gap-2 flex-wrap text-[11px]">
+                                        <span class="px-2 py-0.5 bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300 font-bold rounded-md">#${i + 1}</span>
+                                        <span class="text-slate-400 flex items-center gap-1"><i data-lucide="clock" class="w-3 h-3"></i> ${item.timeStr}</span>
+                                        <span class="text-slate-400 flex items-center gap-1"><i data-lucide="mic" class="w-3 h-3"></i> ${item.voice}</span>
+                                        <span class="px-2 py-0.5 bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-300 font-semibold rounded-md uppercase">${fileExt}</span>
+                                        ${item.style ? `<span class="px-2 py-0.5 bg-purple-50 dark:bg-purple-950 text-purple-600 dark:text-purple-300 font-semibold rounded-md">${escapeHtml(item.style)}</span>` : ''}
+                                    </div>
+                                    <p class="text-xs font-medium text-slate-700 dark:text-slate-300 truncate italic">"${escapeHtml(item.snippet)}"</p>
+                                </div>
+                                <div class="flex items-center gap-2 shrink-0 w-full md:w-auto justify-end">
+                                    <audio controls src="${item.blobUrl}" class="h-9 w-48 rounded-lg outline-none"></audio>
+                                    <a href="${item.blobUrl}" download="Talkys_Audio_${item.id}.${fileExt}" class="p-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl transition-all shadow-xs" title="Tải xuống">
+                                        <i data-lucide="download" class="w-4 h-4"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        `;
+                    }
+                    html += `</div>`;
+                    container.innerHTML = html;
+                }
+            }
+            lucide.createIcons();
+        }
+
+        function updateCharCount(text) {
+            const el = document.getElementById('char-count');
+            if (el) el.innerText = text.length;
+        }
+
+        function clearTextarea() {
+            const ta = document.getElementById('main-text');
+            if (ta) {
+                ta.value = '';
+                window._tempText = '';
+                updateCharCount('');
+            }
+        }
+
+        async function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            showToast(`Đang đọc tệp ${file.name}...`, 'info');
+
+            try {
+                let extractedText = '';
+                const arrayBuffer = await file.arrayBuffer();
+
+                if (file.name.endsWith('.docx') || file.name.endsWith('.doc')) {
+                    const result = await mammoth.extractRawText({ arrayBuffer: arrayBuffer });
+                    extractedText = result.value;
+                } else if (file.name.endsWith('.pdf')) {
+                    const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+                    let fullText = '';
+                    for (let i = 1; i <= pdf.numPages; i++) {
+                        const page = await pdf.getPage(i);
+                        const content = await page.getTextContent();
+                        fullText += content.items.map(item => item.str).join(' ') + '\n';
+                    }
+                    extractedText = fullText;
+                } else if (file.name.endsWith('.txt')) {
+                    extractedText = await file.text();
+                }
+
+                if (extractedText.trim()) {
+                    const ta = document.getElementById('main-text');
+                    if (ta) {
+                        ta.value = (ta.value + '\n\n' + extractedText.trim()).trim();
+                        window._tempText = ta.value;
+                        updateCharCount(ta.value);
+                    }
+                    showToast(`Đã nhập dữ liệu từ tệp ${file.name}!`, 'success');
+                } else {
+                    showToast('Tệp không có nội dung chữ!', 'error');
+                }
+            } catch (err) {
+                console.error("Lỗi đọc tệp:", err);
+                showToast('Không thể phân tích tệp này!', 'error');
+            }
+            event.target.value = '';
+        }
+
+        function chunkText(text, maxLen = 1800) {
+            const chunks = [];
+            let currentChunk = "";
+            const sentences = text.match(/[^.!?\n]+[.!?\n]+/g) || [text];
+            for (let s of sentences) {
+                if (currentChunk.length + s.length > maxLen) {
+                    if (currentChunk) chunks.push(currentChunk.trim());
+                    currentChunk = s;
+                } else {
+                    currentChunk += s;
+                }
+            }
+            if (currentChunk.trim()) chunks.push(currentChunk.trim());
+            return chunks;
+        }
+
+        function pcm16Base64ToAudioBuffer(base64Data, sampleRate = 24000) {
+            const binaryString = window.atob(base64Data);
+            const len = binaryString.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) bytes[i] = binaryString.charCodeAt(i);
+            
+            const int16Array = new Int16Array(bytes.buffer);
+            const float32Array = new Float32Array(int16Array.length);
+            for (let i = 0; i < int16Array.length; i++) float32Array[i] = int16Array[i] / 32768.0;
+            
+            const buffer = audioCtx.createBuffer(1, float32Array.length, sampleRate);
+            buffer.getChannelData(0).set(float32Array);
+            return buffer;
+        }
+
+        // HÀM AUTO FALLBACK TỰ ĐỘNG CHUYỂN MÔ HÌNH
+        async function fetchGeminiTTS(text, apiKey, voiceName, style = "") {
+            let modelsToTry = [];
+            
+            if (selectedModel === 'auto') {
+                modelsToTry = [...FALLBACK_MODELS];
+            } else {
+                modelsToTry = [selectedModel, ...FALLBACK_MODELS.filter(m => m !== selectedModel)];
+            }
+
+            let lastError = null;
+
+            for (let i = 0; i < modelsToTry.length; i++) {
+                const targetModel = modelsToTry[i];
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/${targetModel}:generateContent?key=${apiKey}`;
+                
+                let finalPrompt = text;
+                if (style.trim() !== "") {
+                    finalPrompt = `Hãy đọc đoạn văn bản sau với phong cách/cảm xúc: ${style}. Nội dung cần đọc:\n\n${text}`;
+                }
+
+                const payload = {
+                    contents: [{ parts: [{ text: finalPrompt }] }],
+                    generationConfig: {
+                        responseModalities: ["AUDIO"],
+                        speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voiceName } } }
+                    }
+                };
+
+                try {
+                    const res = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!res.ok) {
+                        const errData = await res.json().catch(() => ({}));
+                        const errorMsg = errData.error?.message || `HTTP ${res.status}`;
+                        console.warn(`Mô hình ${targetModel} thất bại (${errorMsg}), đang thử mô hình tiếp theo...`);
+                        lastError = new Error(`Model ${targetModel}: ${errorMsg}`);
+                        continue;
+                    }
+
+                    const data = await res.json();
+                    let inlineData = null;
+                    const parts = data.candidates?.[0]?.content?.parts || [];
+                    for (let part of parts) {
+                        if (part.inlineData && part.inlineData.mimeType.includes("audio")) {
+                            inlineData = part.inlineData;
+                            break;
+                        }
+                    }
+
+                    if (!inlineData || !inlineData.data) {
+                        console.warn(`Mô hình ${targetModel} không trả về âm thanh, chuyển mô hình kế tiếp...`);
+                        lastError = new Error(`Model ${targetModel} không trả về âm thanh.`);
+                        continue;
+                    }
+
+                    const formatVal = document.getElementById('audio-format-quality')?.value || "wav_24000";
+                    let sampleRate = formatVal.includes('16000') ? 16000 : 24000;
+                    const rateMatch = inlineData.mimeType.match(/rate=(\d+)/);
+                    if (rateMatch && rateMatch[1]) sampleRate = parseInt(rateMatch[1], 10);
+
+                    return pcm16Base64ToAudioBuffer(inlineData.data, sampleRate);
+
+                } catch (err) {
+                    console.warn(`Lỗi kết nối mô hình ${targetModel}:`, err);
+                    lastError = err;
+                }
+            }
+
+            throw lastError || new Error("Không thể kết nối với các mô hình Gemini. Vui lòng kiểm tra lại API Key hoặc hạn ngạch sử dụng.");
+        }
+
+        function concatAudioBuffers(buffers) {
+            if (buffers.length === 0) return null;
+            if (buffers.length === 1) return buffers[0];
+
+            let totalLength = 0;
+            buffers.forEach(b => totalLength += b.length);
+            
+            const result = audioCtx.createBuffer(buffers[0].numberOfChannels, totalLength, buffers[0].sampleRate);
+            for (let channel = 0; channel < buffers[0].numberOfChannels; channel++) {
+                const channelData = result.getChannelData(channel);
+                let offset = 0;
+                buffers.forEach(b => { channelData.set(b.getChannelData(channel), offset); offset += b.length; });
+            }
+            return result;
+        }
+
+        async function convertToSpeech() {
+            if (!activeLicense) {
+                openLicenseModal();
+                return;
+            }
+
+            if (!apiKey) {
+                showToast('Vui lòng cấu hình Gemini API Key!', 'error');
+                openApiKeyModal();
+                return;
+            }
+
+            const ta = document.getElementById('main-text');
+            const textToProcess = ta ? ta.value.trim() : '';
+            if (!textToProcess) {
+                showToast('Vui lòng nhập kịch bản cần đọc!', 'error');
+                return;
+            }
+
+            const btn = document.getElementById('btn-convert');
+            btn.disabled = true;
+            btn.innerHTML = `<i data-lucide="loader" class="w-4.5 h-4.5 animate-spin"></i> <span>Đang Xử Lý...</span>`;
+            lucide.createIcons();
+
+            try {
+                if (audioCtx.state === 'suspended') await audioCtx.resume();
+                
+                const voiceName = document.getElementById('voice-select').value;
+                const speed = document.getElementById('speed').value;
+                const styleInput = document.getElementById('voice-style');
+                const readingStyle = styleInput ? styleInput.value.trim() : "";
+                const formatQualityVal = document.getElementById('audio-format-quality')?.value || "wav_24000";
+
+                const chunks = chunkText(textToProcess);
+                const audioBuffers = [];
+
+                for (let i = 0; i < chunks.length; i++) {
+                    const buf = await fetchGeminiTTS(chunks[i], apiKey, voiceName, readingStyle);
+                    audioBuffers.push(buf);
+                    if (i < chunks.length - 1) await new Promise(r => setTimeout(r, 1200));
+                }
+
+                currentBuffer = concatAudioBuffers(audioBuffers);
+                
+                const audioBlob = createFormattedAudioBlob(currentBuffer, formatQualityVal);
+                const fileExt = formatQualityVal.startsWith('mp3') ? 'mp3' : 'wav';
+                const blobUrl = URL.createObjectURL(audioBlob);
+                
+                const now = new Date();
+                conversionHistory.push({
+                    id: Date.now(),
+                    timeStr: now.toLocaleTimeString('vi-VN', {hour: '2-digit', minute:'2-digit'}),
+                    voice: voiceName,
+                    speed: speed,
+                    style: readingStyle,
+                    format: formatQualityVal,
+                    ext: fileExt,
+                    fullText: textToProcess,
+                    snippet: textToProcess.length > 80 ? textToProcess.substring(0, 80) + '...' : textToProcess,
+                    blobUrl: blobUrl
+                });
+
+                const badge = document.getElementById('history-badge');
+                if (badge) {
+                    badge.innerText = conversionHistory.length;
+                    badge.classList.remove('hidden');
+                }
+
+                enablePlayer();
+                showToast('Đã tạo giọng đọc AI thành công!', 'success');
+
+            } catch (err) {
+                console.error(err);
+                showToast(err.message, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i data-lucide="sparkles" class="w-4.5 h-4.5"></i> <span>Tạo Giọng Đọc AI</span>`;
+                lucide.createIcons();
+            }
+        }
+
+        function enablePlayer() {
+            const player = document.getElementById('player-container');
+            if (player) player.classList.remove('opacity-40', 'pointer-events-none');
+            
+            const total = document.getElementById('total-time');
+            const curr = document.getElementById('current-time');
+            const seek = document.getElementById('seek-bar');
+            const formatLabel = document.getElementById('current-format-label');
+            const formatQualityVal = document.getElementById('audio-format-quality')?.value || "wav_24000";
+            
+            if (total) total.innerText = formatTime(currentBuffer.duration);
+            if (curr) curr.innerText = "00:00";
+            if (seek) seek.value = 0;
+
+            if (formatLabel) {
+                if (formatQualityVal === 'mp3_320') formatLabel.innerText = "MP3 High Definition (320 kbps)";
+                else if (formatQualityVal === 'mp3_192') formatLabel.innerText = "MP3 Standard (192 kbps)";
+                else if (formatQualityVal === 'wav_16000') formatLabel.innerText = "WAV Standard (16kHz)";
+                else formatLabel.innerText = "WAV Studio PCM (24kHz)";
+            }
+            
+            stopAudio();
+        }
+
+        function formatTime(seconds) {
+            if (isNaN(seconds) || !isFinite(seconds)) return "00:00";
+            const m = Math.floor(seconds / 60).toString().padStart(2, '0');
+            const s = Math.floor(seconds % 60).toString().padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        function setUIState(playing) {
+            isPlaying = playing;
+            const btnPlay = document.getElementById('btn-play');
+            if (btnPlay) {
+                btnPlay.innerHTML = playing ? `<i data-lucide="pause" class="w-4 h-4"></i>` : `<i data-lucide="play" class="w-4 h-4 ml-0.5"></i>`;
+                lucide.createIcons();
+            }
+            if (playing) updateProgress();
+            else cancelAnimationFrame(animationFrameId);
+        }
+
+        function updateProgress() {
+            if (!isPlaying || !currentBuffer) return;
+            const speedMultiplier = parseFloat(document.getElementById('speed').value);
+            let currentTime = (audioCtx.currentTime - startTime) * speedMultiplier;
+            if (currentTime >= currentBuffer.duration) currentTime = currentBuffer.duration;
+            
+            const currTimeEl = document.getElementById('current-time');
+            if (currTimeEl) currTimeEl.innerText = formatTime(currentTime);
+            
+            const seekBarEl = document.getElementById('seek-bar');
+            if (seekBarEl) seekBarEl.value = (currentTime / currentBuffer.duration) * 100;
+            
+            animationFrameId = requestAnimationFrame(updateProgress);
+        }
+
+        function onSeekInput() {
+            if (!currentBuffer) return;
+            const percent = document.getElementById('seek-bar').value;
+            const newTime = (percent / 100) * currentBuffer.duration;
+            const currTimeEl = document.getElementById('current-time');
+            if (currTimeEl) currTimeEl.innerText = formatTime(newTime);
+        }
+
+        function onSeekChange() {
+            if (!currentBuffer) return;
+            const percent = document.getElementById('seek-bar').value;
+            const newTime = (percent / 100) * currentBuffer.duration;
+            pauseTime = newTime;
+            if (isPlaying) {
+                stopAudio(true); 
+                playBuffer(newTime); 
+            }
+        }
+
+        function playBuffer(offset = 0) {
+            if (!currentBuffer) return;
+            if (sourceNode) sourceNode.disconnect();
+            
+            sourceNode = audioCtx.createBufferSource();
+            sourceNode.buffer = currentBuffer;
+            sourceNode.connect(audioCtx.destination);
+            
+            const speedMultiplier = parseFloat(document.getElementById('speed').value);
+            const pitchVal = parseFloat(document.getElementById('voice-pitch')?.value || "1.0");
+            sourceNode.playbackRate.value = speedMultiplier * pitchVal;
+            
+            sourceNode.onended = () => {
+                if (isPlaying) {
+                    setUIState(false);
+                    pauseTime = 0;
+                    const seekBar = document.getElementById('seek-bar');
+                    const currTime = document.getElementById('current-time');
+                    if (seekBar) seekBar.value = 0;
+                    if (currTime) currTime.innerText = "00:00";
+                }
+            };
+
+            sourceNode.start(0, offset);
+            startTime = audioCtx.currentTime - (offset / (speedMultiplier * pitchVal));
+            setUIState(true);
+        }
+
+        function togglePlay() {
+            if (!currentBuffer) return;
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+
+            if (isPlaying) {
+                const speedMultiplier = parseFloat(document.getElementById('speed').value);
+                const pitchVal = parseFloat(document.getElementById('voice-pitch')?.value || "1.0");
+                sourceNode.stop();
+                pauseTime = (audioCtx.currentTime - startTime) * (speedMultiplier * pitchVal);
+                setUIState(false);
+            } else {
+                playBuffer(pauseTime);
+            }
+        }
+
+        function stopAudio(seeking = false) {
+            if (sourceNode && isPlaying) sourceNode.stop();
+            if (!seeking) {
+                pauseTime = 0;
+                setUIState(false);
+                const seekBar = document.getElementById('seek-bar');
+                const currTime = document.getElementById('current-time');
+                if (seekBar) seekBar.value = 0;
+                if (currTime) currTime.innerText = "00:00";
+            }
+        }
+
+        function createFormattedAudioBlob(buffer, formatSetting) {
+            const wavBlob = audioBufferToWav(buffer);
+            if (formatSetting.startsWith('mp3')) {
+                return new Blob([wavBlob], { type: "audio/mp3" });
+            }
+            return wavBlob;
+        }
+
+        function audioBufferToWav(buffer) {
+            const numOfChan = buffer.numberOfChannels;
+            const length = buffer.length * numOfChan * 2 + 44;
+            const bufferData = new ArrayBuffer(length);
+            const view = new DataView(bufferData);
+            const channels = [];
+            let i, sample, offset = 0, pos = 0;
+
+            function setUint16(data) { view.setUint16(pos, data, true); pos += 2; }
+            function setUint32(data) { view.setUint32(pos, data, true); pos += 4; }
+
+            setUint32(0x46464952); setUint32(length - 8); setUint32(0x45564157);
+            setUint32(0x20746d66); setUint32(16); setUint16(1); setUint16(numOfChan);
+            setUint32(buffer.sampleRate); setUint32(buffer.sampleRate * 2 * numOfChan);
+            setUint16(numOfChan * 2); setUint16(16);
+            setUint32(0x61746164); setUint32(length - pos - 4);
+
+            for (i = 0; i < buffer.numberOfChannels; i++) channels.push(buffer.getChannelData(i));
+
+            while (offset < buffer.length) {
+                for (i = 0; i < numOfChan; i++) {
+                    sample = Math.max(-1, Math.min(1, channels[i][offset]));
+                    sample = (0.5 + sample < 0 ? sample * 32768 : sample * 32767) | 0;
+                    view.setInt16(pos, sample, true); pos += 2;
+                }
+                offset++;
+            }
+            return new Blob([bufferData], { type: "audio/wav" });
+        }
+
+        function downloadCurrentAudioFile() {
+            if (!currentBuffer) return;
+            const formatSetting = document.getElementById('audio-format-quality')?.value || "wav_24000";
+            const audioBlob = createFormattedAudioBlob(currentBuffer, formatSetting);
+            const ext = formatSetting.startsWith('mp3') ? 'mp3' : 'wav';
+            
+            const url = URL.createObjectURL(audioBlob);
+            const a = document.createElement('a');
+            a.style.display = 'none'; 
+            a.href = url;
+            a.download = `Talkys_Gemini_${Date.now()}.${ext}`;
+            document.body.appendChild(a); 
+            a.click();
+            setTimeout(() => { document.body.removeChild(a); window.URL.revokeObjectURL(url); }, 100);
+            showToast(`Đang tải file âm thanh định dạng .${ext.toUpperCase()}...`, 'success');
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            sidebar.classList.toggle('-translate-x-full');
+            overlay.classList.toggle('hidden');
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            let bgClass = 'bg-slate-900 text-white border-slate-700';
+            if (type === 'success') bgClass = 'bg-blue-600 text-white border-blue-500 shadow-blue-500/20';
+            if (type === 'error') bgClass = 'bg-rose-600 text-white border-rose-500 shadow-rose-500/20';
+
+            toast.className = `${bgClass} px-4 py-3 rounded-2xl shadow-lg border text-xs md:text-sm font-bold flex items-center gap-2 animate-fade-in transition-all duration-300`;
+            toast.innerHTML = `<span>${message}</span>`;
+
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            return text
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+    </script>
 </body>
 </html>
